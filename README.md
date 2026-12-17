@@ -41,31 +41,31 @@ GAIA METRICS
 
 ```text
 Requirements
-    ↓
+    |
 Information Architecture
-    ↓
+    |
 Wireframes
-    ↓
+    |
 UI / Visual Design
-    ↓
+    |
 Animation & Interaction Design
-    ↓
+    |
 Technical Architecture
-    ↓
+    |
 React Development
-    ↓
+    |
 GIS / Geospatial Integration
-    ↓
+    |
 Testing & Optimization
-    ↓
+    |
 Production Build
-    ↓
+    |
 Hosting & DNS
-    ↓
+    |
 SSL / HTTPS
-    ↓
+    |
 CI/CD
-    ↓
+    |
 Production
 ```
 
@@ -75,13 +75,13 @@ The website will focus on communicating the complete geospatial workflow:
 
 ```text
 Aerial / Spatial Data
-        ↓
+        |
 Processing & Analysis
-        ↓
+        |
 GIS / LiDAR / Photogrammetry
-        ↓
+        |
 Maps / Models / Measurements
-        ↓
+        |
 Actionable Decisions
 ```
 
