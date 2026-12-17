@@ -1,5 +1,3 @@
-# gaia-metrics
-
 # GAIA METRICS — Official Website
 
 Official website for **GAIA METRICS**, a geospatial technology company providing GIS mapping, LiDAR processing, drone image processing, surveying, spatial analysis, and Web GIS solutions.
@@ -19,22 +17,22 @@ Additional geospatial libraries/services will be integrated as required.
 
 ```text
 GAIA METRICS
-│
-├── Home
-├── Services
-│   ├── GIS Mapping
-│   ├── LiDAR Processing
-│   ├── Drone Image Processing
-│   ├── Survey & Measurement
-│   ├── Web GIS
-│   └── Additional Services
-├── Industries
-├── Projects / Portfolio
-├── Pricing
-├── Blog
-├── About
-├── FAQ
-└── Contact
+|
+|- Home
+|- Services
+│   |- GIS Mapping
+│   |- LiDAR Processing
+│   |- Drone Image Processing
+│   |- Survey & Measurement
+│   |- Web GIS
+│   |- Additional Services
+|- Industries
+|- Projects / Portfolio
+|- Pricing
+|- Blog
+|- About
+|- FAQ
+|- Contact
 ```
 
 ## Development Lifecycle
