@@ -16,23 +16,66 @@ Additional geospatial libraries/services will be integrated as required.
 ## Website Structure
 
 ```text
-GAIA METRICS
-|
-|- Home
-|- Services
-│   |- GIS Mapping
-│   |- LiDAR Processing
-│   |- Drone Image Processing
-│   |- Survey & Measurement
-│   |- Web GIS
-│   |- Additional Services
-|- Industries
-|- Projects / Portfolio
-|- Pricing
-|- Blog
-|- About
-|- FAQ
-|- Contact
+gaia-metrics-web/
+│
+├── public/
+│   ├── fonts/
+│   │   ├── BeatrixAntiqua-Bold.woff2
+│   │   |── IrisUPC.woff2
+│   │
+│   ├── models/
+│   ├── textures/
+│   ├── images/
+│   ├── videos/
+│   |── favicon/
+│
+├── src/
+│   ├── assets/
+│   │   ├── brand/
+│   │   ├── imagery/
+│   │   ├── icons/
+│   │   └── textures/
+│   │
+│   ├── components/
+│   │   ├── ui/
+│   │   ├── navigation/
+│   │   |── common/
+│   │
+│   ├── sections/
+│   │   ├── hero/
+│   │   ├── services/
+│   │   ├── industries/
+│   │   ├── projects/
+│   │   ├── workflow/
+│   │   ├── technology/
+│   │   ├── about/
+│   │   ├── careers/
+│   │   ├── faq/
+│   │   |── contact/
+│   │
+│   ├── animations/
+│   │   ├── hero/
+│   │   ├── scroll/
+│   │   |── transitions/
+│   │
+│   ├── data/
+│   │   ├── services.js
+│   │   ├── industries.js
+│   │   ├── projects.js
+│   │   |── careers.js
+│   │
+│   ├── layouts/
+│   │   |── MainLayout.jsx
+│   │
+│   ├── App.jsx
+│   ├── main.jsx
+│   |── index.css
+│
+├── .gitignore
+├── eslint.config.js
+├── vite.config.js
+├── package.json
+|── README.md
 ```
 
 ## Development Lifecycle
