@@ -34,7 +34,7 @@ gaia-metrics-web/
 │   │   ├── brand/
 │   │   ├── imagery/
 │   │   ├── icons/
-│   │   └── textures/
+│   │   |── textures/
 │   │
 │   ├── components/
 │   │   ├── ui/
