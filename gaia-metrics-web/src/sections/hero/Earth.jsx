@@ -1,14 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useFrame, useLoader } from '@react-three/fiber'
-import {
-  AdditiveBlending,
-  Color,
-  ShaderMaterial,
-  TextureLoader,
-  SRGBColorSpace,
-  BackSide,
-  Vector3,
-} from 'three'
+import { AdditiveBlending, Color, ShaderMaterial, TextureLoader, SRGBColorSpace, BackSide, Vector3 } from 'three'
 
 function EarthMesh() {
   const earthRef = useRef(null)
@@ -35,7 +27,7 @@ function EarthMesh() {
   useFrame((_, delta) => {
     if (!earthRef.current) return
 
-    earthRef.current.rotation.y += delta * 0.08
+    earthRef.current.rotation.y += delta * 0.1
   })
 
   return (

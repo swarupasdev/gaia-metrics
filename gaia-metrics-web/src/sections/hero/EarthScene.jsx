@@ -7,8 +7,8 @@ function EarthScene() {
     <div className="fixed inset-0 -z-0 h-screen w-screen bg-black">
       <Canvas
         camera={{
-          position: [0, 0, 7],
-          fov: 42,
+          position: [0, 0, 6.2],
+          fov: 38,
           near: 0.1,
           far: 100,
         }}

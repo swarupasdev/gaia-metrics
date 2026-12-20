@@ -1,9 +1,9 @@
-import EarthScene from './sections/hero/EarthScene'
+import Hero from './sections/hero/Hero'
 
 function App() {
   return (
-    <main className="h-screen w-screen overflow-hidden bg-black">
-      <EarthScene />
+    <main className="min-h-screen bg-black">
+      <Hero />
     </main>
   )
 }
