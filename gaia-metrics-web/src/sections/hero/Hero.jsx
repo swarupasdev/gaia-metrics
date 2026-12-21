@@ -1,9 +1,11 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import EarthScene from './EarthScene'
+import gaiaGlobe from '../../assets/brand/final-logo-gaiametrics.png'
 
 function Hero() {
   const heroRef = useRef(null)
+  const earthRef = useRef(null)
   const logoRef = useRef(null)
   const titleRef = useRef(null)
   const taglineRef = useRef(null)
@@ -12,37 +14,75 @@ function Hero() {
     const ctx = gsap.context(() => {
       const timeline = gsap.timeline()
 
-      timeline
-        // Logo appears first
-        .to(logoRef.current, {
-          opacity: 1,
-          duration: 1.2,
-          ease: 'power2.out',
-        })
+      const titleText = 'GAIA METRICS'
+      const taglineText = "Precision from Fisheye to Bird's eye view"
 
-        // Company name follows
-        .to(
-          titleRef.current,
-          {
-            opacity: 1,
-            y: 0,
-            duration: 1,
-            ease: 'power3.out',
-          },
-          '-=0.4'
-        )
+      // Start completely black
+      gsap.set(earthRef.current, {
+        opacity: 0,
+      })
 
-        // Tagline appears last
-        .to(
-          taglineRef.current,
-          {
-            opacity: 1,
-            y: 0,
-            duration: 1,
-            ease: 'power3.out',
-          },
-          '-=0.5'
-        )
+      gsap.set(logoRef.current, {
+        opacity: 0,
+        scale: 0.96,
+      })
+
+      gsap.set(titleRef.current, {
+        opacity: 1,
+      })
+
+      gsap.set(taglineRef.current, {
+        opacity: 1,
+      })
+
+      titleRef.current.textContent = ''
+      taglineRef.current.textContent = ''
+
+      // 1. Earth fades into the black screen
+      timeline.to(earthRef.current, {
+        opacity: 1,
+        duration: 2.5,
+        ease: 'power2.inOut',
+      })
+
+      // 2. Let the Earth breathe before the logo appears
+      timeline.to({}, {
+        duration: 1.2,
+      })
+
+      // 3. Globe logo fades in
+      timeline.to(logoRef.current, {
+        opacity: 1,
+        scale: 1,
+        duration: 1.4,
+        ease: 'power3.out',
+      })
+
+      // 4. GAIA METRICS types onto the screen
+      const titleProgress = { value: 0 }
+
+      timeline.to(titleProgress, {
+        value: titleText.length,
+        duration: 1.6,
+        ease: 'none',
+        onUpdate: () => {
+          const count = Math.floor(titleProgress.value)
+          titleRef.current.textContent = titleText.slice(0, count)
+        },
+      })
+
+      // 5. Tagline types onto the screen
+      const taglineProgress = { value: 0 }
+
+      timeline.to(taglineProgress, {
+        value: taglineText.length,
+        duration: 2.8,
+        ease: 'none',
+        onUpdate: () => {
+          const count = Math.floor(taglineProgress.value)
+          taglineRef.current.textContent = taglineText.slice(0, count)
+        },
+      })
     }, heroRef)
 
     return () => ctx.revert()
@@ -54,35 +94,37 @@ function Hero() {
       className="relative h-screen w-full overflow-hidden bg-black"
     >
       {/* 3D Earth */}
-      <EarthScene />
+      <div
+        ref={earthRef}
+        className="absolute inset-0"
+      >
+        <EarthScene />
+      </div>
 
-      {/* Branding layer */}
+      {/* Branding */}
       <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
         <div className="text-center text-white">
-          
-          {/* Logo */}
-          <div
-            ref={logoRef}
-            className="opacity-0"
-          >
-            LOGO
+
+          {/* Globe Logo */}
+          <div ref={logoRef}>
+            <img
+              src={gaiaGlobe}
+              alt="GAIA METRICS"
+              className="mx-auto h-32 w-auto object-contain"
+            />
           </div>
 
-          {/* Company name */}
+          {/* Company Name */}
           <h1
             ref={titleRef}
-            className="mt-4 translate-y-5 text-4xl font-semibold tracking-[0.35em] opacity-0"
-          >
-            GAIA METRICS
-          </h1>
+            className="mt-4 min-h-[48px] text-4xl font-semibold tracking-[0.35em]"
+          />
 
           {/* Tagline */}
           <p
             ref={taglineRef}
-            className="mt-4 translate-y-5 text-sm tracking-[0.25em] text-white/70 opacity-0"
-          >
-            Precision from Fisheye to Bird's eye view 
-          </p>
+            className="mt-4 min-h-[24px] text-sm tracking-[0.25em] text-white/70"
+          />
 
         </div>
       </div>
