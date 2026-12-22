@@ -5,15 +5,16 @@ import { AdditiveBlending, Color, ShaderMaterial, TextureLoader, SRGBColorSpace,
 function EarthMesh() {
   const earthRef = useRef(null)
   const nightMaterialRef = useRef(null)
+  const basePath = import.meta.env.BASE_URL
 
   const [earthTexture, normalTexture, nightTexture] = useLoader(
     TextureLoader,
-    [
-      '/textures/earth/earth-albedo.jpg',
-      '/textures/earth/earth-normal.png',
-      '/textures/earth/earth-night.jpg',
-    ]
-  )
+     [
+       `${basePath}textures/earth/earth-albedo.jpg`,
+       `${basePath}textures/earth/earth-normal.png`,
+       `${basePath}textures/earth/earth-night.jpg`,
+     ]
+   )
 
   useEffect(() => {
     earthTexture.colorSpace = SRGBColorSpace
