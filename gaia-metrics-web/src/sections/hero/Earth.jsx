@@ -1,34 +1,62 @@
 import { useEffect, useRef } from 'react'
 import { useFrame, useLoader } from '@react-three/fiber'
-import { AdditiveBlending, Color, ShaderMaterial, TextureLoader, SRGBColorSpace, BackSide, Vector3 } from 'three'
+import {
+  AdditiveBlending,
+  Color,
+  TextureLoader,
+  SRGBColorSpace,
+  BackSide,
+  Vector3,
+} from 'three'
 
 function EarthMesh() {
   const earthRef = useRef(null)
+  const cloudRef = useRef(null)
   const nightMaterialRef = useRef(null)
+
   const basePath = import.meta.env.BASE_URL
 
-  const [earthTexture, normalTexture, nightTexture] = useLoader(
+  const [
+    earthTexture,
+    normalTexture,
+    nightTexture,
+    cloudTexture,
+  ] = useLoader(
     TextureLoader,
-     [
-       `${basePath}textures/earth/earth-albedo.jpg`,
-       `${basePath}textures/earth/earth-normal.png`,
-       `${basePath}textures/earth/earth-night.jpg`,
-     ]
-   )
+    [
+      `${basePath}textures/earth/earth-albedo.jpg`,
+      `${basePath}textures/earth/earth-normal.png`,
+      `${basePath}textures/earth/earth-night.jpg`,
+      `${basePath}textures/earth/earth-cloud.png`,
+    ]
+  )
 
   useEffect(() => {
     earthTexture.colorSpace = SRGBColorSpace
     nightTexture.colorSpace = SRGBColorSpace
+    cloudTexture.colorSpace = SRGBColorSpace
 
     earthTexture.anisotropy = 16
     normalTexture.anisotropy = 16
     nightTexture.anisotropy = 16
-  }, [earthTexture, normalTexture, nightTexture])
+    cloudTexture.anisotropy = 16
+  }, [
+    earthTexture,
+    normalTexture,
+    nightTexture,
+    cloudTexture,
+  ])
 
   useFrame((_, delta) => {
     if (!earthRef.current) return
 
+    // Earth rotation
     earthRef.current.rotation.y += delta * 0.1
+
+    // Independent cloud movement
+    if (cloudRef.current) {
+      cloudRef.current.rotation.y += delta * 0.008
+    }
   })
 
   return (
@@ -162,17 +190,34 @@ function EarthMesh() {
           `}
         />
       </mesh>
-    {/*ATMOSPHERE*/}
-    <mesh scale = {[1.018, 1.018, 1.018]}>
-      <sphereGeometry args={[2.5,128, 128]}/>
 
-      <meshBasicMaterial
-      color = '#4da6ff'
-      transparent
-      opacity = {0.045}
-      side={BackSide}
-      />
-    </mesh>
+      {/* CLOUD LAYER */}
+      <mesh
+        ref={cloudRef}
+        scale={[1.014, 1.014, 1.014]}
+      >
+        <sphereGeometry args={[2.5, 128, 128]} />
+
+        <meshBasicMaterial
+          map={cloudTexture}
+          transparent
+          opacity={0.10}
+          depthWrite={false}
+        />
+      </mesh>
+
+      {/* ATMOSPHERE */}
+      <mesh scale={[1.018, 1.018, 1.018]}>
+        <sphereGeometry args={[2.5, 128, 128]} />
+
+        <meshBasicMaterial
+          color="#4da6ff"
+          transparent
+          opacity={0.045}
+          side={BackSide}
+        />
+      </mesh>
+
     </group>
   )
 }
