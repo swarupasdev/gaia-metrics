@@ -58,11 +58,11 @@ function EarthScene() {
         <Stars
           radius={10}
           depth={20}
-          count={8000}
-          factor={2.5}
+          count={12000}
+          factor={1.5}
           saturation={0}
           fade={false}
-          speed={0.1}
+          speed={0.8}
         />
 
         <ambientLight intensity={0.35} />
