@@ -1,5 +1,6 @@
 import { Canvas } from '@react-three/fiber'
 import { Suspense } from 'react'
+import { Stars } from '@react-three/drei'
 import EarthMesh from './Earth'
 
 function EarthScene() {
@@ -10,7 +11,7 @@ function EarthScene() {
           position: [0, 0, 6.2],
           fov: 38,
           near: 0.1,
-          far: 100,
+          far: 500,
         }}
         dpr={[1, 2]}
         gl={{
@@ -18,6 +19,17 @@ function EarthScene() {
           powerPreference: 'high-performance',
         }}
       >
+
+        <Stars
+          radius={100}
+          depth={0.5}
+          count={12000}
+          factor={1.5}
+          saturation={0}
+          fade={false}
+          speed={0}
+        />
+
         <ambientLight intensity={0.35} />
 
         <directionalLight
@@ -28,6 +40,7 @@ function EarthScene() {
         <Suspense fallback={null}>
           <EarthMesh />
         </Suspense>
+
       </Canvas>
     </div>
   )

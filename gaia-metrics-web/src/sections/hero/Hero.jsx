@@ -17,14 +17,16 @@ function Hero() {
       const titleText = 'GAIA METRICS'
       const taglineText = "Precision from Fisheye to Bird's eye view"
 
-      // Start completely black
+      // Initial state
       gsap.set(earthRef.current, {
         opacity: 0,
       })
 
       gsap.set(logoRef.current, {
         opacity: 0,
-        scale: 0.96,
+        scale: 0.985,
+        y: 3,
+        filter: 'brightness(0.45)',
       })
 
       gsap.set(titleRef.current, {
@@ -38,51 +40,90 @@ function Hero() {
       titleRef.current.textContent = ''
       taglineRef.current.textContent = ''
 
-      // 1. Earth fades into the black screen
+      // ------------------------------------------------
+      // 1. EARTH
+      // ------------------------------------------------
+
       timeline.to(earthRef.current, {
         opacity: 1,
-        duration: 2.5,
+        duration: 1.8,
         ease: 'power2.inOut',
       })
 
-      // 2. Let the Earth breathe before the logo appears
+      // ------------------------------------------------
+      // 2. EARTH HOLDS
+      // ------------------------------------------------
+
       timeline.to({}, {
-        duration: 1.2,
+        duration: 1.0,
       })
 
-      // 3. Globe logo fades in
-      timeline.to(logoRef.current, {
-        opacity: 1,
-        scale: 1,
-        duration: 1.4,
-        ease: 'power3.out',
-      })
+      // ------------------------------------------------
+      // 3. SMOOTH LOGO CREATION / REVEAL
+      // ------------------------------------------------
 
-      // 4. GAIA METRICS types onto the screen
+      timeline.to(
+        logoRef.current,
+        {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          filter: 'brightness(1)',
+          duration: 3.8,
+          ease: 'power2.inOut',
+        },
+        '+=0.3'
+      )
+
+      // ------------------------------------------------
+      // 4. GAIA METRICS — SLOW TYPEWRITER
+      // ------------------------------------------------
+
       const titleProgress = { value: 0 }
 
-      timeline.to(titleProgress, {
-        value: titleText.length,
-        duration: 1.6,
-        ease: 'none',
-        onUpdate: () => {
-          const count = Math.floor(titleProgress.value)
-          titleRef.current.textContent = titleText.slice(0, count)
-        },
-      })
+      timeline.to(
+        titleProgress,
+        {
+          value: titleText.length,
+          duration: 2.8,
+          ease: 'none',
 
-      // 5. Tagline types onto the screen
+          onUpdate: () => {
+            const count = Math.floor(titleProgress.value)
+
+            if (titleRef.current) {
+              titleRef.current.textContent =
+                titleText.slice(0, count)
+            }
+          },
+        },
+        '+=0.45'
+      )
+
+      // ------------------------------------------------
+      // 5. TAGLINE — SLOWER TYPEWRITER
+      // ------------------------------------------------
+
       const taglineProgress = { value: 0 }
 
-      timeline.to(taglineProgress, {
-        value: taglineText.length,
-        duration: 2.8,
-        ease: 'none',
-        onUpdate: () => {
-          const count = Math.floor(taglineProgress.value)
-          taglineRef.current.textContent = taglineText.slice(0, count)
+      timeline.to(
+        taglineProgress,
+        {
+          value: taglineText.length,
+          duration: 5.5,
+          ease: 'none',
+
+          onUpdate: () => {
+            const count = Math.floor(taglineProgress.value)
+
+            if (taglineRef.current) {
+              taglineRef.current.textContent =
+                taglineText.slice(0, count)
+            }
+          },
         },
-      })
+        '+=0.55'
+      )
     }, heroRef)
 
     return () => ctx.revert()
@@ -93,7 +134,7 @@ function Hero() {
       ref={heroRef}
       className="relative h-screen w-full overflow-hidden bg-black"
     >
-      {/* 3D Earth */}
+      {/* 3D EARTH */}
       <div
         ref={earthRef}
         className="absolute inset-0"
@@ -101,26 +142,27 @@ function Hero() {
         <EarthScene />
       </div>
 
-      {/* Branding */}
+      {/* BRANDING */}
       <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
         <div className="text-center text-white">
 
-          {/* Globe Logo */}
+          {/* LOGO */}
           <div ref={logoRef}>
             <img
               src={gaiaGlobe}
               alt="GAIA METRICS"
               className="mx-auto h-32 w-auto object-contain"
+              draggable="false"
             />
           </div>
 
-          {/* Company Name */}
+          {/* COMPANY NAME */}
           <h1
             ref={titleRef}
             className="mt-4 min-h-[48px] text-4xl font-[Beatrix_Antiqua] tracking-[0.35em]"
           />
 
-          {/* Tagline */}
+          {/* TAGLINE */}
           <p
             ref={taglineRef}
             className="mx-auto mt-1 min-h-[32px] w-[390px] max-w-[90vw] font-[IrisUPC] text-[21px] leading-none tracking-[0.10em] text-white/80"
