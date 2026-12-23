@@ -17,12 +17,14 @@ function Hero() {
       const titleText = 'GAIA METRICS'
       const taglineText = "Precision from Fisheye to Bird's eye view"
 
-      // Start completely black
+      // --------------------------------------------------
+      // INITIAL STATE
+      // --------------------------------------------------
+
       gsap.set(earthRef.current, {
         opacity: 0,
       })
 
-      // Logo starts almost invisible
       gsap.set(logoRef.current, {
         opacity: 0,
         scale: 0.985,
@@ -42,7 +44,7 @@ function Hero() {
       taglineRef.current.textContent = ''
 
       // --------------------------------------------------
-      // 1. EARTH FADES IN
+      // EARTH
       // --------------------------------------------------
 
       timeline.to(earthRef.current, {
@@ -51,16 +53,12 @@ function Hero() {
         ease: 'power2.inOut',
       })
 
-      // --------------------------------------------------
-      // 2. EARTH HOLDS
-      // --------------------------------------------------
-
       timeline.to({}, {
         duration: 1.8,
       })
 
       // --------------------------------------------------
-      // 3. LOGO CREATES ITSELF
+      // LOGO CREATION / REVEAL
       // --------------------------------------------------
 
       timeline.to(logoRef.current, {
@@ -88,7 +86,7 @@ function Hero() {
       })
 
       // --------------------------------------------------
-      // 4. COMPANY NAME — SLOW TYPEWRITER
+      // GAIA METRICS TYPEWRITER
       // --------------------------------------------------
 
       const titleProgress = {
@@ -115,7 +113,7 @@ function Hero() {
       )
 
       // --------------------------------------------------
-      // 5. TAGLINE — SLOW TYPEWRITER
+      // TAGLINE TYPEWRITER
       // --------------------------------------------------
 
       const taglineProgress = {
@@ -150,7 +148,11 @@ function Hero() {
       ref={heroRef}
       className="relative h-screen w-full overflow-hidden bg-black"
     >
-      {/* 3D EARTH */}
+
+      {/* =========================================
+          EARTH
+          ========================================= */}
+
       <div
         ref={earthRef}
         className="absolute inset-0"
@@ -158,8 +160,12 @@ function Hero() {
         <EarthScene />
       </div>
 
-      {/* BRANDING */}
+      {/* =========================================
+          BRANDING
+          ========================================= */}
+
       <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+
         <div className="text-center text-white">
 
           {/* LOGO */}
@@ -167,7 +173,13 @@ function Hero() {
             <img
               src={gaiaGlobe}
               alt="GAIA METRICS"
-              className="mx-auto h-32 w-auto object-contain"
+              className="
+                mx-auto
+                h-24
+                w-auto
+                object-contain
+                md:h-32
+              "
             />
           </div>
 
@@ -176,11 +188,15 @@ function Hero() {
             ref={titleRef}
             className="
               gaia-title
-              mt-4
-              min-h-[48px]
+              mt-3
+              min-h-[42px]
               whitespace-nowrap
-              text-4xl
-              tracking-[0.35em]
+              text-2xl
+              tracking-[0.22em]
+              md:mt-4
+              md:min-h-[48px]
+              md:text-4xl
+              md:tracking-[0.35em]
             "
           />
 
@@ -190,19 +206,26 @@ function Hero() {
             className="
               gaia-tagline
               mx-auto
-              mt-1
-              min-h-[34px]
-              w-[390px]
-              max-w-[92vw]
-              text-[24px]
+              mt-2
+              min-h-[28px]
+              w-max
+              max-w-none
+              whitespace-nowrap
+              text-[18px]
               leading-none
-              tracking-[0.10em]
+              tracking-[0.04em]
               text-white/80
+              md:mt-1
+              md:min-h-[34px]
+              md:text-[24px]
+              md:tracking-[0.10em]
             "
           />
 
         </div>
+
       </div>
+
     </section>
   )
 }
