@@ -159,13 +159,13 @@ function Hero() {
           {/* COMPANY NAME */}
           <h1
             ref={titleRef}
-            className="mt-4 min-h-[48px] text-4xl font-[Beatrix_Antiqua] tracking-[0.35em]"
+            className="mt-4 min-h-[52px] text-[clamp(32px,3vw,52px)] font-[Beatrix_Antiqua] tracking-[0.30em]"
           />
 
           {/* TAGLINE */}
           <p
             ref={taglineRef}
-            className="mx-auto mt-1 min-h-[32px] w-[390px] max-w-[90vw] font-[IrisUPC] text-[21px] leading-none tracking-[0.10em] text-white/80"
+            className="mx-auto mt-2 min-h-[36px] w-max max-w-[92vw] whitespace-nowrap font-[IrisUPC] text-[clamp(22px,1.7vw,30px)] leading-none tracking-[0.08em] text-white/85"
           />
 
         </div>
