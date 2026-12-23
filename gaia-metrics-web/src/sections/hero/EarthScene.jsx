@@ -7,27 +7,12 @@ function ResponsiveCamera() {
   const { camera, size } = useThree()
 
   useEffect(() => {
-    const verticalFov = 38 * (Math.PI / 180)
-    const radius = 2.5
+    const isMobile = size.width < 768
 
-    const verticalHalfAngle = verticalFov / 2
+    // Keep the original desktop camera.
+    // Only move the camera back on phones.
+    camera.position.z = isMobile ? 7.4 : 6.2
 
-    const horizontalHalfAngle = Math.atan(
-      Math.tan(verticalHalfAngle) * (size.width / size.height)
-    )
-
-    const limitingAngle = Math.min(
-      verticalHalfAngle,
-      horizontalHalfAngle
-    )
-
-    // Extra breathing room around the Earth.
-    const margin = 1.18
-
-    const distance =
-      (radius / Math.tan(limitingAngle)) * margin
-
-    camera.position.z = distance
     camera.fov = 38
     camera.aspect = size.width / size.height
 
@@ -42,7 +27,7 @@ function EarthScene() {
     <div className="fixed inset-0 -z-0 h-screen w-screen bg-black">
       <Canvas
         camera={{
-          position: [0, 0, 8],
+          position: [0, 0, 6.2],
           fov: 38,
           near: 0.1,
           far: 100,
@@ -53,18 +38,22 @@ function EarthScene() {
           powerPreference: 'high-performance',
         }}
       >
+
+        {/* RESPONSIVE CAMERA */}
         <ResponsiveCamera />
 
+        {/* STAR FIELD */}
         <Stars
           radius={10}
           depth={20}
-          count={12000}
-          factor={1.5}
+          count={8000}
+          factor={2.5}
           saturation={0}
           fade={false}
-          speed={0.8}
+          speed={0.1}
         />
 
+        {/* LIGHTING */}
         <ambientLight intensity={0.35} />
 
         <directionalLight
@@ -72,9 +61,11 @@ function EarthScene() {
           intensity={2.5}
         />
 
+        {/* EARTH */}
         <Suspense fallback={null}>
           <EarthMesh />
         </Suspense>
+
       </Canvas>
     </div>
   )

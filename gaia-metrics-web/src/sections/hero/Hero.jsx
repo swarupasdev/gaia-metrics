@@ -17,16 +17,17 @@ function Hero() {
       const titleText = 'GAIA METRICS'
       const taglineText = "Precision from Fisheye to Bird's eye view"
 
-      // Initial state
+      // Start completely black
       gsap.set(earthRef.current, {
         opacity: 0,
       })
 
+      // Logo starts almost invisible
       gsap.set(logoRef.current, {
         opacity: 0,
         scale: 0.985,
-        y: 3,
-        filter: 'brightness(0.45)',
+        y: 4,
+        filter: 'brightness(0.4)',
       })
 
       gsap.set(titleRef.current, {
@@ -40,46 +41,59 @@ function Hero() {
       titleRef.current.textContent = ''
       taglineRef.current.textContent = ''
 
-      // ------------------------------------------------
-      // 1. EARTH
-      // ------------------------------------------------
+      // --------------------------------------------------
+      // 1. EARTH FADES IN
+      // --------------------------------------------------
 
       timeline.to(earthRef.current, {
         opacity: 1,
-        duration: 1.8,
+        duration: 3.2,
         ease: 'power2.inOut',
       })
 
-      // ------------------------------------------------
+      // --------------------------------------------------
       // 2. EARTH HOLDS
-      // ------------------------------------------------
+      // --------------------------------------------------
 
       timeline.to({}, {
-        duration: 1.0,
+        duration: 1.8,
       })
 
-      // ------------------------------------------------
-      // 3. SMOOTH LOGO CREATION / REVEAL
-      // ------------------------------------------------
+      // --------------------------------------------------
+      // 3. LOGO CREATES ITSELF
+      // --------------------------------------------------
 
-      timeline.to(
-        logoRef.current,
-        {
-          opacity: 1,
-          scale: 1,
-          y: 0,
-          filter: 'brightness(1)',
-          duration: 3.8,
-          ease: 'power2.inOut',
-        },
-        '+=0.3'
-      )
+      timeline.to(logoRef.current, {
+        opacity: 0.35,
+        filter: 'brightness(0.75)',
+        duration: 0.8,
+        ease: 'power1.out',
+      })
 
-      // ------------------------------------------------
-      // 4. GAIA METRICS — SLOW TYPEWRITER
-      // ------------------------------------------------
+      timeline.to(logoRef.current, {
+        opacity: 0.75,
+        scale: 0.995,
+        filter: 'brightness(1)',
+        duration: 0.9,
+        ease: 'power2.out',
+      })
 
-      const titleProgress = { value: 0 }
+      timeline.to(logoRef.current, {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        filter: 'brightness(1)',
+        duration: 1.1,
+        ease: 'power2.inOut',
+      })
+
+      // --------------------------------------------------
+      // 4. COMPANY NAME — SLOW TYPEWRITER
+      // --------------------------------------------------
+
+      const titleProgress = {
+        value: 0,
+      }
 
       timeline.to(
         titleProgress,
@@ -100,11 +114,13 @@ function Hero() {
         '+=0.45'
       )
 
-      // ------------------------------------------------
-      // 5. TAGLINE — SLOWER TYPEWRITER
-      // ------------------------------------------------
+      // --------------------------------------------------
+      // 5. TAGLINE — SLOW TYPEWRITER
+      // --------------------------------------------------
 
-      const taglineProgress = { value: 0 }
+      const taglineProgress = {
+        value: 0,
+      }
 
       timeline.to(
         taglineProgress,
@@ -152,20 +168,37 @@ function Hero() {
               src={gaiaGlobe}
               alt="GAIA METRICS"
               className="mx-auto h-32 w-auto object-contain"
-              draggable="false"
             />
           </div>
 
           {/* COMPANY NAME */}
           <h1
             ref={titleRef}
-            className="mt-4 min-h-[52px] text-[clamp(32px,3vw,52px)] font-[Beatrix_Antiqua] tracking-[0.30em]"
+            className="
+              gaia-title
+              mt-4
+              min-h-[48px]
+              whitespace-nowrap
+              text-4xl
+              tracking-[0.35em]
+            "
           />
 
           {/* TAGLINE */}
           <p
             ref={taglineRef}
-            className="mx-auto mt-2 min-h-[36px] w-max max-w-[92vw] whitespace-nowrap font-[IrisUPC] text-[clamp(22px,1.7vw,30px)] leading-none tracking-[0.08em] text-white/85"
+            className="
+              gaia-tagline
+              mx-auto
+              mt-1
+              min-h-[34px]
+              w-[390px]
+              max-w-[92vw]
+              text-[24px]
+              leading-none
+              tracking-[0.10em]
+              text-white/80
+            "
           />
 
         </div>
