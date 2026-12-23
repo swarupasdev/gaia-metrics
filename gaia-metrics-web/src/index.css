@@ -16,7 +16,7 @@ body {
 
 @font-face {
   font-family: 'Beatrix_Antiqua';
-  src: url('../public/fonts/Beatrix-Antiqua/Beatrix-Antiqua-Bold/Beatrix-Antiqua-Bold.woff2') format('woff2');
+  src: url('/public/fonts/Beatrix-Antiqua/Beatrix-Antiqua-Bold/Beatrix-Antiqua-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -24,7 +24,7 @@ body {
 
 @font-face {
   font-family: 'IrisUPC';
-  src: url('../public/fonts/IrisUPC/IrisUPC/IrisUPC.woff2') format('woff2');
+  src: url('/public/fonts/IrisUPC/IrisUPC/IrisUPC.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
