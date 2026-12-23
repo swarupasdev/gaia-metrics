@@ -169,17 +169,11 @@ function Hero() {
         <div className="text-center text-white">
 
           {/* LOGO */}
-          <div ref={logoRef}>
+          <div ref={logoRef} className="-translate-y-3">
             <img
               src={gaiaGlobe}
               alt="GAIA METRICS"
-              className="
-                mx-auto
-                h-24
-                w-auto
-                object-contain
-                md:h-32
-              "
+              className="mx-auto h-68 w-auto object-contain"
             />
           </div>
 
