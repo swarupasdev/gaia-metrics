@@ -55,13 +55,13 @@ function EarthScene() {
 
         {/* STAR FIELD */}
         <Stars
-          radius={10}
-          depth={20}
-          count={8000}
-          factor={1.15}
+          radius={50}
+          depth={1}
+          count={15000}
+          factor={1}
           saturation={0}
           fade={false}
-          speed={0.1}
+          speed={0.08}
         />
 
         {/* LIGHTING */}
