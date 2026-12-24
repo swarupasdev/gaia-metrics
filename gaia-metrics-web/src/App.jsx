@@ -1,9 +1,12 @@
 import Hero from './sections/hero/Hero'
+import AboutSection from './sections/about/AboutSection'
 
 function App() {
   return (
-    <main className="min-h-screen bg-black">
+    <main>
       <Hero />
+
+      <AboutSection />
     </main>
   )
 }
