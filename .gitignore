@@ -158,3 +158,6 @@ vite.config.ts.timestamp-*
 
 *.tif
 *.tiff
+
+# Large video assets
+*.mp4

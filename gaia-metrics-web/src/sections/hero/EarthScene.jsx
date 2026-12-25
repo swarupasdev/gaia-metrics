@@ -36,7 +36,7 @@ function ResponsiveCamera() {
 
 function EarthScene() {
   return (
-    <div className="fixed inset-0 -z-0 h-screen w-screen bg-black">
+    <div className="h-screen w-screen bg-black">
       <Canvas
         camera={{
           position: [0, 0, 6.2],

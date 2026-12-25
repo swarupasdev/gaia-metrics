@@ -1,13 +1,20 @@
 import Hero from './sections/hero/Hero'
-import AboutSection from './sections/about/AboutSection'
+import AboutExperience from './sections/about/AboutExperience'
+import ServicesExperience from './sections/services/ServicesExperience'
 
 function App() {
   return (
-    <main>
-      <Hero />
+    <div className="relative min-h-screen bg-black text-white">
 
-      <AboutSection />
-    </main>
+      <main className="relative z-10">
+        <Hero />
+
+        <AboutExperience />
+
+        <ServicesExperience />
+      </main>
+
+    </div>
   )
 }
 

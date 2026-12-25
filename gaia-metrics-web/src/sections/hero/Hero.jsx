@@ -169,11 +169,17 @@ function Hero() {
         <div className="text-center text-white">
 
           {/* LOGO */}
-          <div ref={logoRef} className="-translate-y-3">
+          <div ref={logoRef}>
             <img
               src={gaiaGlobe}
               alt="GAIA METRICS"
-              className="mx-auto h-68 w-auto object-contain"
+              className="
+                mx-auto
+                h-44
+                w-auto
+                object-contain
+                md:h-63
+              "
             />
           </div>
 
@@ -211,7 +217,7 @@ function Hero() {
               text-white/80
               md:mt-1
               md:min-h-[34px]
-              md:text-[24px]
+              md:text-[34px]
               md:tracking-[0.10em]
             "
           />

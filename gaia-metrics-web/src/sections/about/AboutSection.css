@@ -1,164 +1,150 @@
-.about-section {
+.about-experience {
   position: relative;
-  min-height: 300vh;
-  overflow: hidden;
-  background: #06100d;
+  width: 100%;
+  background: #03110d;
   color: white;
 }
 
-/* --------------------------------
-   VIDEO
--------------------------------- */
+/* ============================================================
+   EARTH / GLASS TRANSITION
+   ============================================================ */
 
-.about-video-layer {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
+.about-transition {
+  position: relative;
+  height: 100vh;
+  z-index: 5;
 }
 
-.about-video {
+.earth-glass-layer {
   position: absolute;
   inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  object-fit: cover;
 
   opacity: 0;
-  filter:
-    brightness(0.55)
-    saturate(0.75)
-    contrast(1.05);
 
-  transform: scale(1.08);
+  overflow: hidden;
+
+  background: rgba(5, 20, 16, 0.16);
+
+  backdrop-filter:
+    blur(7px)
+    saturate(0.85);
+
+  -webkit-backdrop-filter:
+    blur(7px)
+    saturate(0.85);
 }
 
-/* --------------------------------
-   VIDEO GRADIENT
--------------------------------- */
+/*
+Subtle green/white glass treatment.
+The Earth remains visible underneath.
+*/
 
-.about-video-overlay {
+.glass-tint {
   position: absolute;
   inset: 0;
 
   background:
     linear-gradient(
-      180deg,
-      rgba(2, 10, 8, 0.98) 0%,
-      rgba(5, 30, 24, 0.78) 22%,
-      rgba(15, 70, 57, 0.58) 48%,
-      rgba(38, 116, 91, 0.55) 72%,
-      rgba(3, 18, 14, 0.96) 100%
+      90deg,
+      rgba(218, 255, 239, 0.10),
+      rgba(105, 197, 164, 0.05),
+      rgba(0, 50, 38, 0.14)
     );
 
-  backdrop-filter: blur(2px);
+  pointer-events: none;
 }
 
-/* --------------------------------
-   CONTENT
--------------------------------- */
+/* ============================================================
+   LEFT BRAND
+   ============================================================ */
 
-.about-content {
-  position: relative;
-  z-index: 2;
+.about-left {
+  position: absolute;
 
-  width: min(1200px, 90vw);
-  margin: 0 auto;
+  left: 7vw;
+  top: 50%;
 
-  padding-top: 18vh;
-  padding-bottom: 18vh;
-}
-
-/* --------------------------------
-   INTRO
--------------------------------- */
-
-.about-intro {
-  min-height: 42vh;
+  transform: translateY(-50%);
 
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
 
-  text-align: center;
+  gap: 1.5rem;
+
+  white-space: nowrap;
 }
 
-.about-brand {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-
-.about-logo {
-  width: clamp(90px, 8vw, 130px);
+.about-transition-logo {
+  width: clamp(70px, 7vw, 110px);
   height: auto;
-  object-fit: contain;
 }
 
-.about-brand-text {
-  text-align: left;
-}
-
-.about-brand-text h2 {
+.about-left-text h2 {
   margin: 0;
 
   font-family: 'Beatrix_Antiqua', serif;
 
-  font-size: clamp(2rem, 4vw, 4rem);
+  font-size: clamp(
+    1.5rem,
+    2.8vw,
+    3.4rem
+  );
 
   letter-spacing: 0.18em;
+
   font-weight: 700;
 }
 
-.about-brand-text p {
-  margin: 0.5rem 0 0;
+.about-left-text p {
+  margin: 0.35rem 0 0;
 
   font-family: 'MontserratMedium', sans-serif;
 
-  font-size: clamp(0.8rem, 1.2vw, 1.1rem);
+  font-size: clamp(
+    0.65rem,
+    0.9vw,
+    0.95rem
+  );
 
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.68);
 }
 
-.about-label {
-  margin-top: 4rem;
+/* ============================================================
+   CENTER
+   ============================================================ */
 
-  font-family: 'MontserratMedium', sans-serif;
+.about-center {
+  position: absolute;
 
-  font-size: 0.75rem;
+  left: 50%;
+  top: 50%;
 
-  letter-spacing: 0.35em;
+  transform:
+    translate(-50%, -50%);
 
-  color: rgba(220, 255, 241, 0.7);
-}
-
-/* --------------------------------
-   STORY
--------------------------------- */
-
-.about-story {
-  min-height: 90vh;
-
-  display: flex;
-  flex-direction: column;
-
-  justify-content: center;
-
-  max-width: 850px;
-
-  margin-left: auto;
-  margin-right: auto;
+  width: min(430px, 32vw);
 
   text-align: center;
 }
 
-.story-line {
+.about-eyebrow {
   display: block;
+
+  margin-bottom: 1.5rem;
+
+  font-family: 'MontserratMedium', sans-serif;
+
+  font-size: 0.7rem;
+
+  letter-spacing: 0.3em;
+
+  color: rgba(220, 255, 241, 0.68);
+}
+
+.about-center h2 {
+  margin: 0;
 
   font-family: 'MontserratMedium', sans-serif;
 
@@ -168,64 +154,219 @@
     4.5rem
   );
 
-  line-height: 1.12;
+  line-height: 1;
 
-  letter-spacing: -0.025em;
+  font-weight: 500;
 
-  color: rgba(255, 255, 255, 0.88);
+  letter-spacing: -0.04em;
 }
 
-.story-highlight {
-  color: #d8f7e9;
+.about-center p {
+  margin: 2rem auto 0;
+
+  max-width: 390px;
+
+  font-family: 'MontserratMedium', sans-serif;
+
+  font-size: 0.95rem;
+
+  line-height: 1.8;
+
+  color: rgba(240, 255, 248, 0.68);
 }
 
-.story-description {
-  max-width: 650px;
+/* ============================================================
+   RIGHT INFORMATION
+   ============================================================ */
 
-  margin: 3rem auto 0;
+.about-right {
+  position: absolute;
+
+  right: 6vw;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  width: min(320px, 23vw);
+}
+
+.info-label {
+  font-family: 'MontserratMedium', sans-serif;
+
+  font-size: 0.7rem;
+
+  letter-spacing: 0.3em;
+
+  color: rgba(220, 255, 241, 0.65);
+}
+
+.about-right h3 {
+  margin: 1.3rem 0 2.5rem;
 
   font-family: 'MontserratMedium', sans-serif;
 
   font-size: clamp(
-    0.95rem,
-    1.3vw,
-    1.2rem
+    1.6rem,
+    2.5vw,
+    3rem
   );
 
-  line-height: 1.9;
+  line-height: 1.05;
 
-  letter-spacing: 0.025em;
+  font-weight: 500;
 
-  color: rgba(235, 255, 247, 0.68);
+  letter-spacing: -0.03em;
 }
 
-/* --------------------------------
-   SERVICES
--------------------------------- */
-
-.services-area {
-  padding-top: 10vh;
+.company-details {
+  border-top:
+    1px solid rgba(220, 255, 242, 0.18);
 }
 
-.services-heading {
-  margin-bottom: 4rem;
+.company-details div {
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 1rem;
+
+  padding: 1rem 0;
+
+  border-bottom:
+    1px solid rgba(220, 255, 242, 0.12);
 }
 
-.services-heading span {
-  display: block;
+.company-details span {
+  font-family: 'MontserratMedium', sans-serif;
 
-  margin-bottom: 1rem;
+  font-size: 0.6rem;
 
+  letter-spacing: 0.15em;
+
+  color: rgba(220, 255, 242, 0.5);
+}
+
+.company-details strong {
   font-family: 'MontserratMedium', sans-serif;
 
   font-size: 0.75rem;
 
-  letter-spacing: 0.35em;
+  font-weight: 500;
 
-  color: rgba(210, 255, 239, 0.65);
+  text-align: right;
+
+  color: rgba(255, 255, 255, 0.85);
 }
 
-.services-heading h3 {
+/* ============================================================
+   VIDEO SECTION
+   ============================================================ */
+
+.geospatial-section {
+  position: relative;
+
+  min-height: 230vh;
+
+  overflow: hidden;
+
+  background: #061713;
+
+  z-index: 10;
+}
+
+.geospatial-video {
+  position: absolute;
+
+  inset: 0;
+
+  overflow: hidden;
+}
+
+.geospatial-video video {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transform: scale(1.03);
+
+  will-change: transform, filter;
+}
+
+.video-green-gradient {
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(235, 255, 247, 0.16) 0%,
+      rgba(108, 188, 159, 0.10) 35%,
+      rgba(32, 105, 82, 0.15) 65%,
+      rgba(222, 255, 240, 0.12) 100%
+    );
+
+  mix-blend-mode: screen;
+}
+
+.video-dark-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3, 15, 12, 0.62),
+      rgba(4, 30, 23, 0.42) 45%,
+      rgba(2, 14, 11, 0.88)
+    );
+}
+
+/* ============================================================
+   VIDEO CONTENT
+   ============================================================ */
+
+.geospatial-content {
+  position: relative;
+
+  z-index: 2;
+
+  width: min(1200px, 88vw);
+
+  margin: 0 auto;
+
+  padding-top: 22vh;
+
+  padding-bottom: 20vh;
+}
+
+.services-introduction {
+  margin-bottom: 8rem;
+
+  text-align: center;
+}
+
+.services-introduction > span {
+  display: block;
+
+  margin-bottom: 1.5rem;
+
+  font-family: 'MontserratMedium', sans-serif;
+
+  font-size: 0.7rem;
+
+  letter-spacing: 0.35em;
+
+  color: rgba(225, 255, 242, 0.7);
+}
+
+.services-introduction h2 {
   margin: 0;
 
   font-family: 'MontserratMedium', sans-serif;
@@ -238,14 +379,14 @@
 
   line-height: 1;
 
-  letter-spacing: -0.035em;
-
   font-weight: 500;
+
+  letter-spacing: -0.045em;
 }
 
-/* --------------------------------
-   GRID
--------------------------------- */
+/* ============================================================
+   SERVICE CARDS
+   ============================================================ */
 
 .services-grid {
   display: grid;
@@ -253,86 +394,108 @@
   grid-template-columns:
     repeat(2, minmax(0, 1fr));
 
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
-/* --------------------------------
-   CARD
--------------------------------- */
-
 .service-card {
-  min-height: 330px;
+  position: relative;
+
+  min-height: 350px;
 
   display: flex;
+
   flex-direction: column;
 
   justify-content: space-between;
 
   padding: 2rem;
 
-  border: 1px solid
-    rgba(220, 255, 242, 0.14);
+  overflow: hidden;
 
-  border-radius: 22px;
+  border-radius: 24px;
+
+  border:
+    1px solid rgba(226, 255, 244, 0.20);
 
   background:
     linear-gradient(
-      145deg,
-      rgba(220, 255, 244, 0.12),
-      rgba(34, 112, 91, 0.14)
+      135deg,
+      rgba(239, 255, 248, 0.15),
+      rgba(94, 184, 150, 0.12) 48%,
+      rgba(13, 88, 67, 0.18)
     );
 
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(18px);
+
+  -webkit-backdrop-filter: blur(18px);
 
   box-shadow:
-    0 20px 80px
-    rgba(0, 0, 0, 0.18);
-
-  transition:
-    border-color 0.35s ease,
-    background 0.35s ease;
+    0 30px 100px
+    rgba(0, 0, 0, 0.22);
 }
 
-.service-card:hover {
-  border-color:
-    rgba(190, 255, 230, 0.38);
+/*
+Whitish-green → sea-green lighting
+coming from both sides toward the card.
+*/
+
+.service-card::before {
+  content: '';
+
+  position: absolute;
+
+  inset: -40%;
 
   background:
-    linear-gradient(
-      145deg,
-      rgba(220, 255, 244, 0.17),
-      rgba(34, 112, 91, 0.2)
+    radial-gradient(
+      circle at 0% 50%,
+      rgba(240, 255, 249, 0.30),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 100% 50%,
+      rgba(39, 157, 120, 0.30),
+      transparent 38%
     );
+
+  pointer-events: none;
 }
 
-.service-top {
+.service-card-top,
+.service-card-body,
+.learn-more {
+  position: relative;
+
+  z-index: 2;
+}
+
+.service-card-top {
   display: flex;
 
   justify-content: space-between;
-  align-items: center;
 }
 
-.service-number {
+.service-card-top > span:first-child {
   font-family: 'MontserratMedium', sans-serif;
 
-  font-size: 0.75rem;
+  font-size: 0.7rem;
 
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
 
-  color: rgba(220, 255, 242, 0.55);
+  color: rgba(230, 255, 246, 0.55);
 }
 
 .service-arrow {
-  font-size: 1.6rem;
+  font-size: 1.4rem;
 
-  color: rgba(220, 255, 242, 0.8);
+  color: rgba(230, 255, 246, 0.85);
 }
 
-.service-body {
+.service-card-body {
   margin-top: 3rem;
 }
 
-.service-body h4 {
+.service-card-body h3 {
   margin: 0 0 1rem;
 
   font-family: 'MontserratMedium', sans-serif;
@@ -340,142 +503,155 @@
   font-size: clamp(
     1.5rem,
     2.4vw,
-    2.4rem
+    2.5rem
   );
 
   font-weight: 500;
 
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
-.service-body p {
-  max-width: 500px;
+.service-card-body p {
+  max-width: 480px;
 
   margin: 0;
 
   font-family: 'MontserratMedium', sans-serif;
 
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 
-  line-height: 1.7;
+  line-height: 1.75;
 
-  color: rgba(235, 255, 247, 0.64);
+  color: rgba(235, 255, 247, 0.65);
 }
-
-/* --------------------------------
-   LEARN MORE
--------------------------------- */
 
 .learn-more {
   display: flex;
 
-  align-items: center;
-
   justify-content: space-between;
+
+  align-items: center;
 
   width: 100%;
 
-  margin-top: 2rem;
-
-  padding: 0.9rem 0;
+  padding: 1rem 0 0;
 
   border: 0;
 
-  border-top: 1px solid
-    rgba(220, 255, 242, 0.16);
+  border-top:
+    1px solid rgba(225, 255, 243, 0.16);
 
   background: transparent;
 
-  color: rgba(240, 255, 248, 0.9);
+  color: rgba(245, 255, 250, 0.9);
 
   font-family: 'MontserratMedium', sans-serif;
 
-  font-size: 0.8rem;
+  font-size: 0.75rem;
 
   letter-spacing: 0.08em;
 
   cursor: pointer;
 }
 
-/* --------------------------------
+/* ============================================================
    MOBILE
--------------------------------- */
+   ============================================================ */
 
 @media (max-width: 768px) {
 
-  .about-section {
-    min-height: 350vh;
+  .about-transition {
+    height: 100vh;
   }
 
-  .about-content {
+  .earth-glass-layer {
+    backdrop-filter:
+      blur(5px)
+      saturate(0.85);
+
+    -webkit-backdrop-filter:
+      blur(5px)
+      saturate(0.85);
+  }
+
+  /*
+  Mobile uses a cleaner three-zone layout.
+  */
+
+  .about-left {
+    left: 5vw;
+
+    top: 18%;
+
+    transform: none;
+
+    gap: 0.8rem;
+  }
+
+  .about-transition-logo {
+    width: 58px;
+  }
+
+  .about-left-text h2 {
+    font-size: 1rem;
+
+    letter-spacing: 0.12em;
+  }
+
+  .about-left-text p {
+    font-size: 0.55rem;
+  }
+
+  .about-center {
+    width: 78vw;
+
+    top: 51%;
+  }
+
+  .about-center h2 {
+    font-size: 2.2rem;
+  }
+
+  .about-center p {
+    font-size: 0.78rem;
+
+    line-height: 1.7;
+  }
+
+  .about-right {
+    right: 5vw;
+
+    top: 19%;
+
+    width: 34vw;
+  }
+
+  .about-right h3 {
+    font-size: 1rem;
+
+    line-height: 1.15;
+  }
+
+  .company-details {
+    display: none;
+  }
+
+  .geospatial-section {
+    min-height: 300vh;
+  }
+
+  .geospatial-content {
     width: 88vw;
 
-    padding-top: 12vh;
-    padding-bottom: 12vh;
+    padding-top: 18vh;
   }
 
-  .about-intro {
-    min-height: 55vh;
+  .services-introduction {
+    margin-bottom: 5rem;
   }
 
-  .about-brand {
-    flex-direction: column;
-
-    gap: 1.25rem;
-  }
-
-  .about-brand-text {
-    text-align: center;
-  }
-
-  .about-brand-text h2 {
-    font-size: clamp(
-      1.6rem,
-      8vw,
-      2.5rem
-    );
-
-    letter-spacing: 0.14em;
-  }
-
-  .about-brand-text p {
-    font-size: 0.75rem;
-
-    white-space: nowrap;
-  }
-
-  .about-logo {
-    width: 105px;
-  }
-
-  .about-label {
-    margin-top: 3rem;
-  }
-
-  .about-story {
-    min-height: 100vh;
-  }
-
-  .story-line {
-    font-size: clamp(
-      1.8rem,
-      9vw,
-      3rem
-    );
-  }
-
-  .story-description {
-    font-size: 0.9rem;
-
-    line-height: 1.8;
-  }
-
-  .services-heading h3 {
-    font-size: clamp(
-      2.3rem,
-      10vw,
-      3.5rem
-    );
+  .services-introduction h2 {
+    font-size: 2.7rem;
   }
 
   .services-grid {
@@ -483,18 +659,8 @@
   }
 
   .service-card {
-    min-height: 300px;
+    min-height: 320px;
 
     padding: 1.5rem;
-  }
-
-  .about-video-overlay {
-    background:
-      linear-gradient(
-        180deg,
-        rgba(2, 10, 8, 0.98),
-        rgba(5, 35, 27, 0.72),
-        rgba(3, 18, 14, 0.96)
-      );
   }
 }

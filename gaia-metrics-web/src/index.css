@@ -6,16 +6,16 @@
 
 @font-face {
   font-family: "Beatrix Antiqua";
-  src: url("/fonts/BeatrixAntiqua-Bold.woff2") format("woff2");
+  src: url("/fonts/Beatrix-Antiqua/Beatrix-Antiqua-Bold/Beatrix-Antiqua-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "MontserratMedium";
-  src: url("/fonts/MontserratMedium/MontserratMedium/MontserratMedium.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "IrisUPC";
+  src: url("/fonts/IrisUPC/IrisUPC/IrisUPC.woff2") format("woff2");
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
@@ -30,6 +30,6 @@
 }
 
 .gaia-tagline {
-  font-family: "MontserratMedium", serif;
-  font-weight: 400;
+  font-family: "IrisUPC", serif;
+  font-weight: 600;
 }
