@@ -53,6 +53,8 @@ function Hero() {
   const glassRef = useRef(null)
   const earthDimRef = useRef(null)
 
+  const threePanelsRef = useRef(null)
+  const leftPanelRef = useRef(null)
   const aboutPanelRef = useRef(null)
   const detailsPanelRef = useRef(null)
 
@@ -194,6 +196,10 @@ function Hero() {
         opacity: 0,
       })
 
+      gsap.set(threePanelsRef.current, {
+        opacity: 0,
+      })
+
       gsap.set(aboutPanelRef.current, {
         opacity: 0,
         x: 50,
@@ -272,12 +278,25 @@ function Hero() {
       scrollTimeline.to(
         brandingRef.current,
         {
-          x: () =>
-            window.innerWidth >= 1280
-              ? '-37vw'
-              : window.innerWidth >= 768
-                ? '-36vw'
-                : '-28vw',
+          x: () => {
+            const branding = brandingRef.current
+            const panel = leftPanelRef.current
+
+            if (!branding || !panel) return 0
+
+            const brandingRect = branding.getBoundingClientRect()
+            const panelRect = panel.getBoundingClientRect()
+
+            const brandingCenter =
+              brandingRect.left + brandingRect.width / 2
+
+            const panelCenter =
+              panelRect.left + panelRect.width / 2
+
+            return panelCenter - brandingCenter
+        },
+
+          y: () => -window.innerHeight * 0.22,
 
           scale: () =>
             window.innerWidth >= 1280
@@ -298,6 +317,16 @@ function Hero() {
       // ============================================================
 
       scrollTimeline.to(
+        threePanelsRef.current,
+        {
+          opacity: 1,
+          duration: 0.8,
+          ease: 'power2.out',
+        },
+        '-=0.4'
+      )
+
+      scrollTimeline.to(
         aboutPanelRef.current,
         {
           opacity: 1,
@@ -305,7 +334,7 @@ function Hero() {
           duration: 1.25,
           ease: 'power3.out',
         },
-        '-=1.15'
+        '-=0.6'
       )
 
       scrollTimeline.to(
@@ -473,7 +502,7 @@ function Hero() {
           pointer-events-none
           absolute
           inset-0
-          z-30
+          z-50
           flex
           items-center
           justify-center
@@ -546,6 +575,7 @@ function Hero() {
           ============================================================ */}
 
       <div
+        ref={threePanelsRef}
         className="
           pointer-events-none
           absolute
@@ -574,6 +604,7 @@ function Hero() {
               ======================================================== */}
 
           <div
+            ref={leftPanelRef}
             className="
               h-[185px]
               w-[29%]
