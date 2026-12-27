@@ -41,12 +41,13 @@ const services = [
 
 function Hero() {
   const pageRef = useRef(null)
-  const heroStageRef = useRef(null)
+  // const heroStageRef = useRef(null)
 
   const earthRef = useRef(null)
 
   const brandingRef = useRef(null)
   const logoRef = useRef(null)
+  const brandingTextRef = useRef(null)
   const titleRef = useRef(null)
   const taglineRef = useRef(null)
 
@@ -274,7 +275,7 @@ function Hero() {
       scrollTimeline.to(
         earthDimRef.current,
         {
-          opacity: 0.18,
+          opacity: 0.08,
           duration: 0.9,
           ease: 'power2.out',
         },
@@ -290,31 +291,34 @@ function Hero() {
         brandingRef.current,
         {
           x: () => {
-            const branding = brandingRef.current
-            const panel = leftPanelRef.current
+          const branding = brandingRef.current
+          const panel = leftPanelRef.current
+          const logo = logoRef.current
 
-            if (!branding || !panel) return 0
+          if (!branding || !panel || !logo) return 0
 
-            const brandingRect = branding.getBoundingClientRect()
-            const panelRect = panel.getBoundingClientRect()
+          const panelRect = panel.getBoundingClientRect()
+          const logoRect = logo.getBoundingClientRect()
 
-            const brandingCenter =
-              brandingRect.left + brandingRect.width / 2
+          const panelCenter =
+            panelRect.left + panelRect.width / 2
 
-            const panelCenter =
-              panelRect.left + panelRect.width / 2
+          const logoCenter =
+            logoRect.left + logoRect.width / 2
 
-            return panelCenter - brandingCenter
-        },
+          return panelCenter - logoCenter - 100
+          },
 
-          y: () => -window.innerHeight * 0.22,
+          y: () => -window.innerHeight * 0.32,
 
           scale: () =>
-            window.innerWidth >= 1280
-              ? 0.43
-              : window.innerWidth >= 768
-                ? 0.45
-                : 0.48,
+          window.innerWidth >= 1280
+            ? 0.43
+          : window.innerWidth >= 768
+            ? 0.45
+            : 0.48,
+
+          transformOrigin: 'center center',
 
           duration: 1.8,
           ease: 'power3.inOut',
@@ -322,6 +326,33 @@ function Hero() {
         '-=0.15'
       )
 
+      // ============================================================
+      // BRANDING INTERNAL TRANSFORMATION
+      // LOGO MOVES LEFT
+      // TEXT MOVES TO THE RIGHT OF THE LOGO
+      // ============================================================
+
+      scrollTimeline.to(
+        logoRef.current,
+        {
+          x: -120,
+          duration: 1.2,
+          ease: 'power3.inOut',
+        },
+        '-=1.2'
+      )
+
+      scrollTimeline.to(
+        brandingTextRef.current,
+        {
+          x: 155,
+          y: -125,
+          duration: 1.2,
+          ease: 'power3.inOut',
+        },
+        '<'
+      )
+      
       // ============================================================
       // PHASE 3
       // ABOUT + COMPANY PANELS APPEAR
@@ -537,6 +568,17 @@ function Hero() {
             />
           </div>
 
+          {/* COMPANY NAME + TAGLINE */}
+
+          <div ref={brandingTextRef}
+            className="
+            flex
+            flex-col
+            items-start
+            text-left
+            "
+          >
+
           {/* COMPANY NAME */}
 
           <h1
@@ -549,7 +591,7 @@ function Hero() {
               text-2xl
               tracking-[0.22em]
               md:mt-4
-              md:min-h-[48px]
+              md:min-h-[80px]
               md:text-4xl
               md:tracking-[0.35em]
             "
@@ -561,7 +603,7 @@ function Hero() {
             ref={taglineRef}
             className="
               gaia-tagline
-              mx-auto
+              
               mt-2
               min-h-[28px]
               w-max
@@ -577,7 +619,7 @@ function Hero() {
               md:tracking-[0.10em]
             "
           />
-
+          </div>
         </div>
       </div>
 
@@ -591,7 +633,7 @@ function Hero() {
           pointer-events-none
           absolute
           inset-x-0
-          top-[17vh]
+          top-[5vh]
           z-40
           flex
           justify-center
@@ -602,10 +644,10 @@ function Hero() {
           className="
             flex
             w-full
-            max-w-[1500px]
+            max-w-[15000px]
             items-stretch
             justify-center
-            gap-[1.15vw]
+            gap-[5vw]
           "
         >
 
@@ -617,10 +659,12 @@ function Hero() {
           <div
             ref={leftPanelRef}
             className="
-              h-[185px]
-              w-[29%]
-              border
-              border-cyan-200/[0.14]
+              relative
+              flex
+              h-[250px]
+              w-[35%]
+              items-center
+              justify-center
               bg-cyan-950/[0.18]
               backdrop-blur-xl
             "
@@ -634,13 +678,11 @@ function Hero() {
             ref={aboutPanelRef}
             className="
               flex
-              h-[185px]
+              h-[250px]
               w-[35%]
               flex-col
               items-center
               justify-center
-              border
-              border-cyan-200/[0.14]
               bg-cyan-950/[0.18]
               px-8
               text-center
@@ -653,7 +695,7 @@ function Hero() {
                 text-[8px]
                 uppercase
                 tracking-[0.38em]
-                text-emerald-200/50
+                text-cyan-200/55
               "
             >
               About GAIA METRICS
@@ -697,12 +739,10 @@ function Hero() {
             ref={detailsPanelRef}
             className="
               flex
-              h-[185px]
-              w-[29%]
+              h-[250px]
+              w-[35%]
               flex-col
               justify-center
-              border
-              border-cyan-200/[0.14]
               bg-cyan-950/[0.18]
               px-7
               backdrop-blur-xl
@@ -714,7 +754,7 @@ function Hero() {
                 text-[7px]
                 uppercase
                 tracking-[0.35em]
-                text-emerald-200/45
+                text-cyan-200/50
               "
             >
               GAIA METRICS
