@@ -486,8 +486,8 @@ function Hero() {
           absolute
           inset-0
           z-10
-          bg-[#061b17]/20
-          backdrop-blur-[3px]
+          bg-transparent
+          backdrop-blur-[1.5px]
         "
       />
 
@@ -498,7 +498,7 @@ function Hero() {
           absolute
           inset-0
           z-20
-          bg-[#00120f]
+          bg-transparent
         "
       />
 
@@ -620,8 +620,8 @@ function Hero() {
               h-[185px]
               w-[29%]
               border
-              border-white/[0.10]
-              bg-[#06241e]/35
+              border-cyan-200/[0.14]
+              bg-cyan-950/[0.18]
               backdrop-blur-xl
             "
           />
@@ -640,8 +640,8 @@ function Hero() {
               items-center
               justify-center
               border
-              border-white/[0.11]
-              bg-[#06241e]/45
+              border-cyan-200/[0.14]
+              bg-cyan-950/[0.18]
               px-8
               text-center
               backdrop-blur-xl
@@ -702,8 +702,8 @@ function Hero() {
               flex-col
               justify-center
               border
-              border-white/[0.10]
-              bg-[#06241e]/45
+              border-cyan-200/[0.14]
+              bg-cyan-950/[0.18]
               px-7
               backdrop-blur-xl
             "
