@@ -41,7 +41,7 @@ const services = [
 
 function Hero() {
   const pageRef = useRef(null)
-  // const heroStageRef = useRef(null)
+  const heroStageRef = useRef(null)
 
   const earthRef = useRef(null)
 
@@ -291,41 +291,37 @@ function Hero() {
         brandingRef.current,
         {
           x: () => {
-          const branding = brandingRef.current
-          const panel = leftPanelRef.current
-          const logo = logoRef.current
+            const branding = brandingRef.current
+            const panel = leftPanelRef.current
 
-          if (!branding || !panel || !logo) return 0
+            if (!branding || !panel) return 0
 
-          const panelRect = panel.getBoundingClientRect()
-          const logoRect = logo.getBoundingClientRect()
+            const brandingRect = branding.getBoundingClientRect()
+            const panelRect = panel.getBoundingClientRect()
 
-          const panelCenter =
-            panelRect.left + panelRect.width / 2
+            const brandingCenter =
+              brandingRect.left + brandingRect.width / 2
 
-          const logoCenter =
-            logoRect.left + logoRect.width / 2
+            const panelCenter =
+              panelRect.left + panelRect.width / 2
 
-          return panelCenter - logoCenter - 100
-          },
+            return panelCenter - brandingCenter
+        },
 
-          y: () => -window.innerHeight * 0.32,
+          y: () => -window.innerHeight * 0.22,
 
           scale: () =>
-          window.innerWidth >= 1280
-            ? 0.43
-          : window.innerWidth >= 768
-            ? 0.45
-            : 0.48,
-
-          transformOrigin: 'center center',
+            window.innerWidth >= 1280
+              ? 0.43
+              : window.innerWidth >= 768
+                ? 0.45
+                : 0.48,
 
           duration: 1.8,
           ease: 'power3.inOut',
         },
         '-=0.15'
       )
-
       // ============================================================
       // BRANDING INTERNAL TRANSFORMATION
       // LOGO MOVES LEFT
@@ -352,7 +348,7 @@ function Hero() {
         },
         '<'
       )
-      
+
       // ============================================================
       // PHASE 3
       // ABOUT + COMPANY PANELS APPEAR
@@ -539,8 +535,8 @@ function Hero() {
           ============================================================ */}
 
       <div
-        ref={brandingRef}
-        className="
+          ref={brandingRef}
+          className="
           pointer-events-none
           absolute
           inset-0
@@ -548,80 +544,82 @@ function Hero() {
           flex
           items-center
           justify-center
+          "
+        >
+      <div className="text-center text-white">
+
+      {/* LOGO */}
+
+      <div ref={logoRef}>
+         <img
+          src={gaiaGlobe}
+          alt="GAIA METRICS"
+          className="
+          mx-auto
+          h-44
+          w-auto
+          object-contain
+          md:h-63
+        "
+      />
+      </div>
+
+       {/* COMPANY NAME + TAGLINE */}
+
+      <div
+        ref={brandingTextRef}
+        className="
+          flex
+          flex-col
+          items-start
+          text-left
         "
       >
-        <div className="text-center text-white">
 
-          {/* LOGO */}
+      {/* COMPANY NAME */}
 
-          <div ref={logoRef}>
-            <img
-              src={gaiaGlobe}
-              alt="GAIA METRICS"
-              className="
-                mx-auto
-                h-44
-                w-auto
-                object-contain
-                md:h-63
-              "
-            />
-          </div>
+      <h1
+        ref={titleRef}
+        className="
+          gaia-title
+          mt-3
+          min-h-[42px]
+          whitespace-nowrap
+          text-2xl
+          tracking-[0.22em]
+          md:mt-4
+          md:min-h-[80px]
+          md:text-4xl
+          md:tracking-[0.35em]
+        "
+      />
 
-          {/* COMPANY NAME + TAGLINE */}
+      {/* TAGLINE */}
 
-          <div ref={brandingTextRef}
-            className="
-            flex
-            flex-col
-            items-start
-            text-left
-            "
-          >
+      <p
+        ref={taglineRef}
+        className="
+          gaia-tagline
+          mt-2
+          min-h-[28px]
+          w-max
+          max-w-none
+          whitespace-nowrap
+          text-[18px]
+          leading-none
+          tracking-[0.04em]
+          text-white/80
+          md:mt-1
+          md:min-h-[34px]
+          md:text-[34px]
+          md:tracking-[0.10em]
+        "
+        />
 
-          {/* COMPANY NAME */}
-
-          <h1
-            ref={titleRef}
-            className="
-              gaia-title
-              mt-3
-              min-h-[42px]
-              whitespace-nowrap
-              text-2xl
-              tracking-[0.22em]
-              md:mt-4
-              md:min-h-[80px]
-              md:text-4xl
-              md:tracking-[0.35em]
-            "
-          />
-
-          {/* TAGLINE */}
-
-          <p
-            ref={taglineRef}
-            className="
-              gaia-tagline
-              
-              mt-2
-              min-h-[28px]
-              w-max
-              max-w-none
-              whitespace-nowrap
-              text-[18px]
-              leading-none
-              tracking-[0.04em]
-              text-white/80
-              md:mt-1
-              md:min-h-[34px]
-              md:text-[34px]
-              md:tracking-[0.10em]
-            "
-          />
-          </div>
-        </div>
       </div>
+
+      </div>
+    </div>
 
       {/* ============================================================
           THREE-PANEL ABOUT STRIP
@@ -659,12 +657,8 @@ function Hero() {
           <div
             ref={leftPanelRef}
             className="
-              relative
-              flex
               h-[250px]
               w-[35%]
-              items-center
-              justify-center
               bg-cyan-950/[0.18]
               backdrop-blur-xl
             "
