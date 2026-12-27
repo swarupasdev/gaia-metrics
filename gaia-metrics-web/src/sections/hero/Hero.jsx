@@ -66,6 +66,17 @@ function Hero() {
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
+
+      const video = servicesVideoRef.current
+
+      if (video) {
+        video.muted = true
+        video.setAttribute('playsinline', '')
+  
+        video.play().catch((error) => {
+          console.warn('Background video could not autoplay:', error)
+       })
+      }
       const titleText = 'GAIA METRICS'
       const taglineText = "Precision from Fisheye to Bird's eye view"
 
@@ -392,7 +403,7 @@ function Hero() {
       scrollTimeline.to(
         servicesVideoRef.current,
         {
-          opacity: 0.52,
+          opacity: 0.70,
           duration: 1.5,
           ease: 'power2.out',
         },
@@ -402,7 +413,7 @@ function Hero() {
       scrollTimeline.to(
         servicesOverlayRef.current,
         {
-          opacity: 0.72,
+          opacity: 0.45,
           duration: 1.5,
           ease: 'power2.out',
         },
@@ -847,6 +858,7 @@ function Hero() {
           top-[42vh]
           z-50
           w-full
+          overflow-hidden
           px-[6vw]
           pb-24
         "
@@ -861,7 +873,7 @@ function Hero() {
             absolute
             left-1/2
             top-0
-            -z-20
+            z-0
             h-[900px]
             w-[100vw]
             -translate-x-1/2
@@ -892,13 +904,13 @@ function Hero() {
             h-[900px]
             w-[100vw]
             -translate-x-1/2
-            bg-[#031c16]
+            bg-[#031c16]/55
           "
         />
 
         {/* SERVICES CONTENT */}
 
-        <div className="relative mx-auto max-w-[1100px]">
+        <div className="relative z-20 mx-auto max-w-[1100px]">
 
           <div
             ref={servicesHeadingRef}
