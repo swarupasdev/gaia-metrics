@@ -2,42 +2,10 @@ import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import EarthScene from './EarthScene'
+import ServicesExperience from './ServicesExperience'
 import gaiaGlobe from '../../assets/brand/final-logo-gaiametrics.png'
 
 gsap.registerPlugin(ScrollTrigger)
-
-const services = [
-  {
-    number: '01',
-    title: 'GIS Mapping',
-    description:
-      'Accurate spatial mapping and GIS solutions for planning, analysis and decision-making.',
-  },
-  {
-    number: '02',
-    title: 'LiDAR Processing',
-    description:
-      'Point-cloud processing, terrain modelling and high-precision elevation analysis.',
-  },
-  {
-    number: '03',
-    title: 'Drone Image Processing',
-    description:
-      'High-resolution aerial imagery processing for mapping, inspection and spatial analysis.',
-  },
-  {
-    number: '04',
-    title: 'Volume & Change Analysis',
-    description:
-      'Measure terrain, stockpile and site changes with accurate spatial intelligence.',
-  },
-  {
-    number: '05',
-    title: 'Web Maps & Dashboards',
-    description:
-      'Interactive spatial applications that turn complex geospatial data into usable information.',
-  },
-]
 
 function Hero() {
   const pageRef = useRef(null)
@@ -59,25 +27,10 @@ function Hero() {
   const aboutPanelRef = useRef(null)
   const detailsPanelRef = useRef(null)
 
-  const servicesRef = useRef(null)
-  const servicesVideoRef = useRef(null)
-  const servicesOverlayRef = useRef(null)
-  const servicesHeadingRef = useRef(null)
-  const serviceCardsRef = useRef(null)
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
 
-      const video = servicesVideoRef.current
-
-      if (video) {
-        video.muted = true
-        video.setAttribute('playsinline', '')
-  
-        video.play().catch((error) => {
-          console.warn('Background video could not autoplay:', error)
-       })
-      }
       const titleText = 'GAIA METRICS'
       const taglineText = "Precision from Fisheye to Bird's eye view"
 
@@ -226,29 +179,6 @@ function Hero() {
         x: 50,
       })
 
-      // starts just below the screen and slides up fully solid
-      gsap.set(servicesRef.current, {
-        y: '58vh',
-      })
-
-      gsap.set(servicesVideoRef.current, {
-        opacity: 0,
-      })
-
-      gsap.set(servicesOverlayRef.current, {
-        opacity: 0,
-      })
-
-      gsap.set(servicesHeadingRef.current, {
-        y: 35,
-        opacity: 0,
-      })
-
-      gsap.set(serviceCardsRef.current, {
-        y: 55,
-        opacity: 0,
-      })
-
       // ============================================================
       // MAIN CONTINUOUS SCROLL EXPERIENCE
       // ============================================================
@@ -372,84 +302,6 @@ function Hero() {
         }
       )
 
-      // ============================================================
-      // PHASE 5
-      // SERVICES ENTER DIRECTLY UNDER THE THREE PANELS
-      // ============================================================
-
-      scrollTimeline.to(
-        servicesRef.current,
-        {
-          y: 0,
-          duration: 1.8,
-          ease: 'power3.out',
-        }
-      )
-
-      // ============================================================
-      // EARTH FADES / VIDEO BECOMES VISIBLE
-      // ============================================================
-
-      scrollTimeline.to(
-        earthDimRef.current,
-        {
-          opacity: 0.55,
-          duration: 1.4,
-          ease: 'power2.out',
-        },
-        '<'
-      )
-
-      scrollTimeline.to(
-        servicesVideoRef.current,
-        {
-          opacity: 0.70,
-          duration: 1.5,
-          ease: 'power2.out',
-        },
-        '<'
-      )
-
-      scrollTimeline.to(
-        servicesOverlayRef.current,
-        {
-          opacity: 0.45,
-          duration: 1.5,
-          ease: 'power2.out',
-        },
-        '<'
-      )
-
-      // ============================================================
-      // SERVICES HEADING
-      // ============================================================
-
-      scrollTimeline.to(
-        servicesHeadingRef.current,
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1.2,
-          ease: 'power3.out',
-        },
-        '-=0.7'
-      )
-
-      // ============================================================
-      // SERVICE CARDS
-      // ============================================================
-
-      scrollTimeline.to(
-        serviceCardsRef.current,
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1.4,
-          ease: 'power3.out',
-        },
-        '-=0.75'
-      )
-
       requestAnimationFrame(() => {
         ScrollTrigger.refresh()
       })
@@ -459,6 +311,7 @@ function Hero() {
   }, [])
 
   return (
+    <div className="bg-black">
     <div
       ref={pageRef}
       className="relative h-screen w-full overflow-hidden bg-black text-white"
@@ -848,245 +701,13 @@ function Hero() {
         </div>
       </div>
 
-      {/* ============================================================
-          SERVICES
-          THIS IS DIRECTLY UNDER THE THREE-PANEL COMPOSITION
-          ============================================================ */}
 
-      <section
-        ref={servicesRef}
-        className="
-          absolute
-          left-0
-          top-[42vh]
-          z-50
-          w-full
-          overflow-hidden
-          bg-black
-          px-[6vw]
-          pb-24
-        "
-      >
+    </div>
 
-        {/* VIDEO */}
-
-        <video
-          ref={servicesVideoRef}
-          className="
-            pointer-events-none
-            absolute
-            left-1/2
-            top-0
-            z-0
-            h-[900px]
-            w-[100vw]
-            -translate-x-1/2
-            object-cover
-          "
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-        >
-          <source
-            src="/videos/geospatial.mp4"
-            type="video/mp4"
-          />
-        </video>
-
-        {/* VIDEO DARKENING */}
-
-        <div
-          ref={servicesOverlayRef}
-          className="
-            pointer-events-none
-            absolute
-            left-1/2
-            top-0
-            -z-10
-            h-[900px]
-            w-[100vw]
-            -translate-x-1/2
-            bg-[#031c16]/55
-          "
-        />
-
-        {/* SERVICES CONTENT */}
-
-        <div className="relative z-20 mx-auto max-w-[1100px]">
-
-          <div
-            ref={servicesHeadingRef}
-            className="text-center"
-          >
-            <p
-              className="
-                font-['MontserratMedium']
-                text-[8px]
-                uppercase
-                tracking-[0.40em]
-                text-emerald-100/50
-              "
-            >
-              Our capabilities
-            </p>
-
-            <h2
-              className="
-                mt-4
-                font-['MontserratMedium']
-                text-4xl
-                leading-[0.95]
-                tracking-[-0.045em]
-                text-white
-                md:text-5xl
-              "
-            >
-              Turning spatial data
-              <br />
-              into intelligence.
-            </h2>
-          </div>
-
-          {/* SERVICE CARDS */}
-
-          <div
-            ref={serviceCardsRef}
-            className="
-              mx-auto
-              mt-10
-              grid
-              max-w-[900px]
-              grid-cols-1
-              gap-3
-              md:grid-cols-2
-            "
-          >
-            {services.map((service) => (
-              <article
-                key={service.number}
-                className="
-                  group
-                  relative
-                  min-h-[190px]
-                  overflow-hidden
-                  border
-                  border-white/[0.11]
-                  bg-gradient-to-br
-                  from-[#effff6]/15
-                  via-[#78d8ba]/10
-                  to-[#167e68]/20
-                  p-6
-                  backdrop-blur-xl
-                  transition-all
-                  duration-500
-                  hover:border-emerald-200/30
-                "
-              >
-
-                {/* TOP LINE */}
-
-                <div
-                  className="
-                    absolute
-                    inset-x-0
-                    top-0
-                    h-px
-                    bg-gradient-to-r
-                    from-transparent
-                    via-emerald-100/40
-                    to-transparent
-                  "
-                />
-
-                {/* NUMBER */}
-
-                <span
-                  className="
-                    font-['MontserratMedium']
-                    text-[8px]
-                    tracking-[0.25em]
-                    text-white/30
-                  "
-                >
-                  {service.number}
-                </span>
-
-                {/* TITLE */}
-
-                <h3
-                  className="
-                    mt-10
-                    font-['MontserratMedium']
-                    text-xl
-                    tracking-[-0.02em]
-                    text-white
-                  "
-                >
-                  {service.title}
-                </h3>
-
-                {/* DESCRIPTION */}
-
-                <p
-                  className="
-                    mt-3
-                    max-w-md
-                    font-['MontserratMedium']
-                    text-[10px]
-                    leading-5
-                    text-white/50
-                  "
-                >
-                  {service.description}
-                </p>
-
-                {/* LEARN MORE */}
-
-                <button
-                  type="button"
-                  className="
-                    mt-5
-                    flex
-                    w-full
-                    items-center
-                    justify-between
-                    border-t
-                    border-white/[0.10]
-                    pt-3
-                    font-['MontserratMedium']
-                    text-[8px]
-                    uppercase
-                    tracking-[0.22em]
-                    text-white/55
-                    transition-colors
-                    duration-300
-                    group-hover:text-white
-                  "
-                >
-                  <span>Learn more</span>
-
-                  <span
-                    className="
-                      text-sm
-                      transition-transform
-                      duration-300
-                      group-hover:translate-x-1
-                    "
-                  >
-                    →
-                  </span>
-                </button>
-
-              </article>
-            ))}
-          </div>
-
-        </div>
-
-      </section>
-
+      {/* pulled up so it rises to just under the three panels */}
+      <div className="relative z-10 -mt-[58vh]">
+        <ServicesExperience />
+      </div>
     </div>
   )
 }
