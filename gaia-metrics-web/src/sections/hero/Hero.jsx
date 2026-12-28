@@ -41,13 +41,12 @@ const services = [
 
 function Hero() {
   const pageRef = useRef(null)
-  const heroStageRef = useRef(null)
+  //const heroStageRef = useRef(null)
 
   const earthRef = useRef(null)
 
   const brandingRef = useRef(null)
   const logoRef = useRef(null)
-  const brandingTextRef = useRef(null)
   const titleRef = useRef(null)
   const taglineRef = useRef(null)
 
@@ -56,6 +55,7 @@ function Hero() {
 
   const threePanelsRef = useRef(null)
   const leftPanelRef = useRef(null)
+  const panelBrandRef = useRef(null)
   const aboutPanelRef = useRef(null)
   const detailsPanelRef = useRef(null)
 
@@ -212,6 +212,10 @@ function Hero() {
         opacity: 0,
       })
 
+      gsap.set(panelBrandRef.current, {
+        autoAlpha: 0,
+      })
+
       gsap.set(aboutPanelRef.current, {
         opacity: 0,
         x: 50,
@@ -222,9 +226,9 @@ function Hero() {
         x: 50,
       })
 
+      // starts just below the screen and slides up fully solid
       gsap.set(servicesRef.current, {
-        y: '42vh',
-        opacity: 0,
+        y: '58vh',
       })
 
       gsap.set(servicesVideoRef.current, {
@@ -282,70 +286,50 @@ function Hero() {
         '<'
       )
 
+
       // ============================================================
       // PHASE 2
-      // ORIGINAL HERO BRANDING MOVES LEFT
+      // HERO BRANDING TRAVELS TO THE LEFT PANEL AND
+      // HANDS OVER TO THE SIDE-BY-SIDE VERSION
       // ============================================================
+
+      // distance from the screen centre to the left panel centre
+      const toPanel = (axis) => {
+        const page = pageRef.current.getBoundingClientRect()
+        const panel = leftPanelRef.current.getBoundingClientRect()
+
+        return axis === 'x'
+          ? panel.left + panel.width / 2 - (page.left + page.width / 2)
+          : panel.top + panel.height / 2 - (page.top + page.height / 2)
+      }
 
       scrollTimeline.to(
         brandingRef.current,
         {
-          x: () => {
-            const branding = brandingRef.current
-            const panel = leftPanelRef.current
-
-            if (!branding || !panel) return 0
-
-            const brandingRect = branding.getBoundingClientRect()
-            const panelRect = panel.getBoundingClientRect()
-
-            const brandingCenter =
-              brandingRect.left + brandingRect.width / 2
-
-            const panelCenter =
-              panelRect.left + panelRect.width / 2
-
-            return panelCenter - brandingCenter
-        },
-
-          y: () => -window.innerHeight * 0.22,
-
-          scale: () =>
-            window.innerWidth >= 1280
-              ? 0.43
-              : window.innerWidth >= 768
-                ? 0.45
-                : 0.48,
-
+          x: () => toPanel('x'),
+          y: () => toPanel('y'),
+          scale: 0.45,
           duration: 1.8,
           ease: 'power3.inOut',
         },
         '-=0.15'
       )
-      // ============================================================
-      // BRANDING INTERNAL TRANSFORMATION
-      // LOGO MOVES LEFT
-      // TEXT MOVES TO THE RIGHT OF THE LOGO
-      // ============================================================
 
       scrollTimeline.to(
-        logoRef.current,
-        {
-          x: -120,
-          duration: 1.2,
-          ease: 'power3.inOut',
-        },
-        '-=1.2'
+        threePanelsRef.current,
+        { opacity: 1, duration: 0.8, ease: 'power2.out' },
+        '<0.6'
       )
 
       scrollTimeline.to(
-        brandingTextRef.current,
-        {
-          x: 155,
-          y: -125,
-          duration: 1.2,
-          ease: 'power3.inOut',
-        },
+        brandingRef.current,
+        { autoAlpha: 0, duration: 0.5 },
+        '<0.7'
+      )
+
+      scrollTimeline.to(
+        panelBrandRef.current,
+        { autoAlpha: 1, duration: 0.5 },
         '<'
       )
 
@@ -353,16 +337,6 @@ function Hero() {
       // PHASE 3
       // ABOUT + COMPANY PANELS APPEAR
       // ============================================================
-
-      scrollTimeline.to(
-        threePanelsRef.current,
-        {
-          opacity: 1,
-          duration: 0.8,
-          ease: 'power2.out',
-        },
-        '-=0.4'
-      )
 
       scrollTimeline.to(
         aboutPanelRef.current,
@@ -407,7 +381,6 @@ function Hero() {
         servicesRef.current,
         {
           y: 0,
-          opacity: 1,
           duration: 1.8,
           ease: 'power3.out',
         }
@@ -529,97 +502,68 @@ function Hero() {
         "
       />
 
+
       {/* ============================================================
-          HERO BRANDING
-          THIS IS THE ORIGINAL ELEMENT THAT MOVES LEFT
+          HERO BRANDING: LOGO, NAME, TAGLINE STACKED IN THE CENTRE
           ============================================================ */}
 
       <div
-          ref={brandingRef}
-          className="
+        ref={brandingRef}
+        className="
           pointer-events-none
           absolute
           inset-0
           z-50
           flex
+          flex-col
           items-center
           justify-center
-          "
-        >
-      <div className="text-center text-white">
-
-      {/* LOGO */}
-
-      <div ref={logoRef}>
-         <img
-          src={gaiaGlobe}
-          alt="GAIA METRICS"
-          className="
-          mx-auto
-          h-44
-          w-auto
-          object-contain
-          md:h-63
-        "
-      />
-      </div>
-
-       {/* COMPANY NAME + TAGLINE */}
-
-      <div
-        ref={brandingTextRef}
-        className="
-          flex
-          flex-col
-          items-start
-          text-left
+          text-center
+          text-white
         "
       >
+        <div ref={logoRef}>
+          <img
+            src={gaiaGlobe}
+            alt="GAIA METRICS"
+            className="h-44 w-auto object-contain md:h-63"
+          />
+        </div>
 
-      {/* COMPANY NAME */}
+        {/* min-h keeps the logo still while the text types in */}
 
-      <h1
-        ref={titleRef}
-        className="
-          gaia-title
-          mt-3
-          min-h-[42px]
-          whitespace-nowrap
-          text-2xl
-          tracking-[0.22em]
-          md:mt-4
-          md:min-h-[80px]
-          md:text-4xl
-          md:tracking-[0.35em]
-        "
-      />
-
-      {/* TAGLINE */}
-
-      <p
-        ref={taglineRef}
-        className="
-          gaia-tagline
-          mt-2
-          min-h-[28px]
-          w-max
-          max-w-none
-          whitespace-nowrap
-          text-[18px]
-          leading-none
-          tracking-[0.04em]
-          text-white/80
-          md:mt-1
-          md:min-h-[34px]
-          md:text-[34px]
-          md:tracking-[0.10em]
-        "
+        <h1
+          ref={titleRef}
+          style={{ lineHeight: 1, marginBottom: 0 }}
+          className="
+            gaia-title
+            mt-6
+            min-h-[1em]
+            whitespace-nowrap
+            pl-[0.22em]
+            text-2xl
+            tracking-[0.22em]
+            md:pl-[0.35em]
+            md:text-4xl
+            md:tracking-[0.35em]
+          "
         />
 
+        <p
+          ref={taglineRef}
+          style={{ lineHeight: 1, marginTop: 12 }}
+          className="
+            gaia-tagline
+            min-h-[1em]
+            px-4
+            text-[18px]
+            tracking-[0.04em]
+            text-white/80
+            md:text-[28px]
+            md:tracking-[0.10em]
+          "
+        />
       </div>
-
-      </div>
-    </div>
 
       {/* ============================================================
           THREE-PANEL ABOUT STRIP
@@ -657,12 +601,37 @@ function Hero() {
           <div
             ref={leftPanelRef}
             className="
+              flex
               h-[250px]
               w-[35%]
+              items-center
+              justify-center
+              px-4
               bg-cyan-950/[0.18]
               backdrop-blur-xl
             "
-          />
+          >
+            <div
+              ref={panelBrandRef}
+              className="flex items-center gap-[1.2vw] text-left"
+            >
+              <img
+                src={gaiaGlobe}
+                alt=""
+                className="h-[clamp(56px,7vw,128px)] w-auto shrink-0 object-contain"
+              />
+
+              <div className="translate-y-2">
+                <p className="gaia-title whitespace-nowrap text-[clamp(13px,1.5vw,26px)] tracking-[0.22em] text-white">
+                  GAIA METRICS
+                </p>
+
+                <p className="gaia-tagline mt-2 whitespace-nowrap text-[clamp(11px,1.1vw,18px)] leading-snug tracking-[0.06em] text-white/80">
+                  Precision from Fisheye to Bird&apos;s eye view
+                </p>
+              </div>
+            </div>
+          </div>
 
           {/* ========================================================
               CENTER ABOUT PANEL
@@ -893,6 +862,7 @@ function Hero() {
           z-50
           w-full
           overflow-hidden
+          bg-black
           px-[6vw]
           pb-24
         "
