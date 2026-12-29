@@ -3,11 +3,13 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import EarthScene from './EarthScene'
 import ServicesExperience from './ServicesExperience'
+import ServicePage from './ServicePage'
+import { services } from './servicesData'
 import gaiaGlobe from '../../assets/brand/final-logo-gaiametrics.png'
 
 gsap.registerPlugin(ScrollTrigger)
 
-function Hero() {
+function HomePage() {
   const pageRef = useRef(null)
   //const heroStageRef = useRef(null)
 
@@ -710,6 +712,14 @@ function Hero() {
       </div>
     </div>
   )
+}
+
+// shows a service page for /services-..., otherwise the home page
+function Hero() {
+  const path = window.location.pathname.replace(/\/$/, '')
+  const service = services.find((item) => path === `/services-${item.slug}`)
+
+  return service ? <ServicePage service={service} /> : <HomePage />
 }
 
 export default Hero

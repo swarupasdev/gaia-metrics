@@ -1,76 +1,5 @@
-import { useRef, useState } from 'react'
-
-const services = [
-  {
-    title: 'GIS Mapping',
-    description:
-      'Accurate spatial mapping and GIS solutions for planning, analysis and decision-making.',
-    items: [
-      'Custom map design and cartography',
-      'Spatial analysis and site suitability',
-      'Geodatabase design and data cleanup',
-      'Parcel, zoning and infrastructure mapping',
-      'Georeferencing and digitising of old maps',
-    ],
-  },
-  {
-    title: 'LiDAR Processing',
-    description:
-      'Point cloud processing, terrain modelling and high-precision elevation analysis.',
-    items: [
-      'Point cloud classification (ground, vegetation, buildings, power lines)',
-      'DTM, DSM and canopy height models',
-      'Contour and breakline extraction',
-      'Tree detection and canopy metrics',
-      'Power line corridor analysis',
-    ],
-  },
-  {
-    title: 'Drone Image Processing',
-    description:
-      'High-resolution aerial imagery processing for mapping, inspection and spatial analysis.',
-    items: [
-      'Orthomosaics',
-      '3D models and point clouds',
-      'Digital elevation models',
-      'NDVI and multispectral crop health maps',
-      'Thermal imaging analysis',
-    ],
-  },
-  {
-    title: 'Survey and Measurement',
-    description:
-      'Measure terrain, stockpile and site changes with accurate spatial intelligence.',
-    items: [
-      'Stockpile and volume calculation',
-      'Cut and fill analysis',
-      'Change detection across dates',
-      'Ground control and accuracy reporting',
-    ],
-  },
-  {
-    title: 'Web GIS',
-    description:
-      'Interactive maps and dashboards that turn complex data into usable information.',
-    items: [
-      'Interactive web maps',
-      'Client dashboards',
-      'Data hosting and sharing portals',
-    ],
-  },
-  {
-    title: 'GeoAI and Machine Learning',
-    description:
-      'Machine learning that extracts, classifies and predicts from spatial data.',
-    items: [
-      'Automated feature extraction (buildings, roads, vegetation)',
-      'AI-assisted point cloud classification and change detection',
-      'Land use and land cover (LULC) classification',
-      'Predictive spatial modelling and risk analysis',
-      'Conversational Web GIS (AI map assistant)',
-    ],
-  },
-]
+import { useEffect, useRef } from 'react'
+import { services } from './servicesData'
 
 const additionalServices = [
   'Drone flight planning and data capture',
@@ -80,18 +9,17 @@ const additionalServices = [
 ]
 
 function ServicesExperience() {
-  const dialogRef = useRef(null)
-  const [selected, setSelected] = useState(services[0])
+  const sectionRef = useRef(null)
 
-  const openService = (service) => {
-    setSelected(service)
-    dialogRef.current.showModal()
-  }
-
-  const closeService = () => dialogRef.current.close()
+  // coming back from a service page: return to the cards
+  useEffect(() => {
+    if (window.location.hash !== '#services') return
+    const timer = setTimeout(() => sectionRef.current.scrollIntoView(), 200)
+    return () => clearTimeout(timer)
+  }, [])
 
   return (
-    <section className="relative overflow-clip bg-black text-white">
+    <section ref={sectionRef} className="relative overflow-clip bg-black text-white">
       {/* VIDEO: stays on screen while the cards scroll over it */}
       <div className="pointer-events-none sticky top-0 -mb-[100vh] h-screen">
         <video
@@ -139,15 +67,14 @@ function ServicesExperience() {
                 {service.description}
               </p>
 
-              <button
-                type="button"
-                onClick={() => openService(service)}
+              <a
+                href={`/services-${service.slug}`}
                 aria-label={`Learn more about ${service.title}`}
-                className="mt-auto flex w-full cursor-pointer items-center justify-between border-t border-white/15 pt-4 font-['MontserratMedium'] text-[10px] uppercase tracking-[0.22em] text-white/75 hover:text-white"
+                className="mt-auto flex w-full items-center justify-between border-t border-white/15 pt-4 font-['MontserratMedium'] text-[10px] uppercase tracking-[0.22em] text-white/75 hover:text-white"
               >
                 <span>Learn more</span>
                 <span className="text-sm">→</span>
-              </button>
+              </a>
             </article>
           ))}
         </div>
@@ -162,38 +89,6 @@ function ServicesExperience() {
           </ul>
         </div>
       </div>
-
-      {/* DETAILS POPUP: closes with the button, Esc or a click outside */}
-      <dialog
-        ref={dialogRef}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) closeService()
-        }}
-        aria-labelledby="service-title"
-        className="m-auto max-h-[85vh] w-[min(92vw,620px)] overflow-y-auto overscroll-contain border border-emerald-200/25 bg-[#06231d] p-0 text-white backdrop:bg-black/70 backdrop:backdrop-blur-sm"
-      >
-        <div className="p-8">
-          <h3 id="service-title" className="font-['MontserratMedium'] text-2xl">
-            {selected.title}
-          </h3>
-
-          <ul className="mt-6 font-['MontserratMedium'] text-sm leading-6 text-white/85">
-            {selected.items.map((item) => (
-              <li key={item} className="border-t border-white/10 py-3">
-                {item}
-              </li>
-            ))}
-          </ul>
-
-          <button
-            type="button"
-            onClick={closeService}
-            className="mt-4 cursor-pointer border border-white/25 px-6 py-3 font-['MontserratMedium'] text-xs hover:bg-white/10"
-          >
-            Close
-          </button>
-        </div>
-      </dialog>
     </section>
   )
 }
