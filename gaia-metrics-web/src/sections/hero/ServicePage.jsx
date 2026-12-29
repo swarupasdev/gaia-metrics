@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import './ServicePage.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -36,69 +37,50 @@ function ServicePage({ service }) {
   }, [service])
 
   return (
-    <main ref={pageRef} className="min-h-screen bg-[#031c16] text-white">
-      {/* BACKGROUND VIDEO: the second source is used until the first file exists */}
-      <video
-        key={service.slug}
-        className="fixed inset-0 h-full w-full object-cover"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-      >
-        <source src={service.video} type="video/mp4" />
-        <source src="/videos/geospatial.mp4" type="video/mp4" />
-      </video>
+    <main ref={pageRef} className="sp">
+      {/* BACKGROUND: this service's own looping video */}
+      <div className="sp-bg">
+        <video
+          key={service.video}
+          src={service.video}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+        />
+      </div>
 
-      <div className="fixed inset-0 bg-[#021713]/60" />
-
-      <div className="relative mx-auto max-w-5xl px-6 pb-24">
-        <a
-          href="/#services"
-          className="inline-block pt-8 text-sm text-white/80 hover:text-white"
-        >
+      <div className="sp-content">
+        <a href="/#services" className="sp-back">
           ← All services
         </a>
 
-        <header className="flex min-h-[75vh] flex-col items-center justify-center text-center">
-          <p className="intro text-xs uppercase tracking-[0.4em] text-emerald-100/70">
-            GAIA METRICS
-          </p>
-          <h1 className="intro mt-6 text-4xl md:text-7xl">{service.title}</h1>
-          <p className="intro mt-6 max-w-2xl text-lg leading-8 text-white/80">
-            {service.intro}
-          </p>
-          <p className="intro mt-12 text-xs uppercase tracking-[0.3em] text-white/60">
-            Scroll for details ↓
-          </p>
+        <header className="sp-header">
+          <p className="intro sp-small">GAIA METRICS</p>
+          <h1 className="intro">{service.title}</h1>
+          <p className="intro">{service.intro}</p>
+          <p className="intro sp-small">Scroll for details ↓</p>
         </header>
 
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        <div className="sp-grid">
           {service.items.map((item) => (
-            <article
-              key={item.name}
-              className="reveal border border-white/15 bg-[#06231d]/70 p-7 backdrop-blur-md"
-            >
-              <h2 className="text-xl">{item.name}</h2>
-              <p className="mt-3 text-sm leading-7 text-white/75">{item.detail}</p>
+            <article key={item.name} className="reveal sp-panel">
+              <h2>{item.name}</h2>
+              <p>{item.detail}</p>
             </article>
           ))}
-        </div>
 
-        {service.images.length > 0 && (
-          <div className="mt-12 grid grid-cols-1 gap-3 md:grid-cols-2">
-            {service.images.map(({ src, alt }) => (
-              <img
-                key={src}
-                src={src}
-                alt={alt}
-                onLoad={() => ScrollTrigger.refresh()}
-                className="reveal aspect-video w-full object-cover"
-              />
-            ))}
-          </div>
-        )}
+          {service.images.map(({ src, alt }) => (
+            <img
+              key={src}
+              src={src}
+              alt={alt}
+              onLoad={() => ScrollTrigger.refresh()}
+              className="reveal sp-photo"
+            />
+          ))}
+        </div>
       </div>
     </main>
   )
