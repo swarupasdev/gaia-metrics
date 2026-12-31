@@ -5,8 +5,21 @@ import './ServicePage.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
+// title: service name, "All services" and "GAIA METRICS"
+// intro: description   glass: card tint   text: words on the card
+// glass: use a code such as '#b5979840' to tint a card again
+const themes = {
+  'gis-mapping': { title: '#ffe1d0', intro: '#d8bdbe', glass: 'transparent', text: '#e3c3c4' },
+  'lidar-processing': { title: '#50c878', intro: '#81b191', glass: 'transparent', text: '#6db585' },
+  'drone-image-processing': { title: '#ffffff', intro: '#cad1cd', glass: 'transparent', text: '#b7c9bd' },
+  'survey-and-measurement': { title: '#74d1ca', intro: '#abe3df', glass: 'transparent', text: '#bdfef8' },
+  'web-gis': { title: '#fdfbf2', intro: '#f1eee4', glass: 'transparent', text: '#e2f2f1' },
+  'geoai-machine-learning': { title: '#94aaeb', intro: '#7d9bf4', glass: 'transparent', text: '#9baeea' },
+}
+
 function ServicePage({ service }) {
   const pageRef = useRef(null)
+  const theme = themes[service.slug]
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -37,7 +50,16 @@ function ServicePage({ service }) {
   }, [service])
 
   return (
-    <main ref={pageRef} className="sp">
+    <main
+      ref={pageRef}
+      className="sp"
+      style={{
+        '--title': theme.title,
+        '--intro': theme.intro,
+        '--glass': theme.glass,
+        '--text': theme.text,
+      }}
+    >
       {/* BACKGROUND: this service's own looping video */}
       <div className="sp-bg">
         <video
@@ -59,8 +81,8 @@ function ServicePage({ service }) {
         <header className="sp-header">
           <p className="intro sp-small">GAIA METRICS</p>
           <h1 className="intro">{service.title}</h1>
-          <p className="intro">{service.intro}</p>
-          <p className="intro sp-small">Scroll for details ↓</p>
+          <p className="intro sp-lead">{service.intro}</p>
+          <p className="intro sp-small sp-scroll">Scroll for details ↓</p>
         </header>
 
         <div className="sp-grid">

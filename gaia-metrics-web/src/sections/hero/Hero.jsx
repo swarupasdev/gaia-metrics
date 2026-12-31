@@ -189,8 +189,8 @@ function HomePage() {
         scrollTrigger: {
           trigger: pageRef.current,
           start: 'top top',
-          end: '+=3000',
-          scrub: 1.15,
+          end: '+=6000',
+          scrub: 2.5,
           pin: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
@@ -205,7 +205,7 @@ function HomePage() {
       scrollTimeline.to(glassRef.current, {
         opacity: 1,
         duration: 0.9,
-        ease: 'power2.out',
+        ease: 'sine.out',
       })
 
       scrollTimeline.to(
@@ -213,7 +213,7 @@ function HomePage() {
         {
           opacity: 0.08,
           duration: 0.9,
-          ease: 'power2.out',
+          ease: 'sine.out',
         },
         '<'
       )
@@ -242,14 +242,14 @@ function HomePage() {
           y: () => toPanel('y'),
           scale: 0.45,
           duration: 1.8,
-          ease: 'power3.inOut',
+          ease: 'sine.inOut',
         },
         '-=0.15'
       )
 
       scrollTimeline.to(
         threePanelsRef.current,
-        { opacity: 1, duration: 0.8, ease: 'power2.out' },
+        { opacity: 1, duration: 0.8, ease: 'sine.out' },
         '<0.6'
       )
 
@@ -276,7 +276,7 @@ function HomePage() {
           opacity: 1,
           x: 0,
           duration: 1.25,
-          ease: 'power3.out',
+          ease: 'sine.out',
         },
         '-=0.6'
       )
@@ -287,7 +287,7 @@ function HomePage() {
           opacity: 1,
           x: 0,
           duration: 1.25,
-          ease: 'power3.out',
+          ease: 'sine.out',
         },
         '-=1.0'
       )

@@ -1,29 +1,30 @@
-.sp { min-height: 100vh; color: #fff; }
+/* colours (--title, --intro, --glass, --text) are set per service in ServicePage.jsx */
+.sp { min-height: 100vh; color: var(--text); }
 
 /* video stays put while the page scrolls over it */
 .sp-bg { position: fixed; inset: 0; z-index: 0; background: #031c16; }
 .sp-bg video { width: 100%; height: 100%; object-fit: cover; }
-.sp-bg::after { content: ''; position: absolute; inset: 0; background: rgba(2, 23, 19, 0.45); }
+.sp-bg::after { content: ''; position: absolute; inset: 0; background: rgba(0, 10, 8, 0.66); }
 
 .sp-content { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 0 24px 96px; }
-.sp-back { display: inline-block; padding-top: 32px; color: #fff; font-size: 14px; }
+.sp-back { display: inline-block; margin-top: 32px; font-size: 14px; color: var(--title); }
+.sp-back:hover { text-decoration: underline; }
 
-.sp-header { min-height: 75vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.sp-header h1 { margin: 24px 0; font-size: clamp(36px, 6vw, 72px); line-height: 1.1; }
-.sp-header p { max-width: 640px; line-height: 1.8; }
-.sp-small { font-size: 12px; letter-spacing: 0.35em; text-transform: uppercase; opacity: 0.8; }
+.sp-header { min-height: 75vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7); }
+.sp-small { font-size: 12px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--title); }
+.sp-header h1 { margin: 24px 0; font-size: clamp(36px, 6vw, 76px); font-weight: 600; line-height: 1.1; color: var(--title); }
+.sp-header .sp-lead { max-width: 660px; font-size: 18px; line-height: 1.8; color: var(--intro); }
+.sp-header .sp-scroll { margin-top: 56px; color: var(--intro); }
 
-/* see-through panels: raise the last number in rgba() for a darker panel */
-.sp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.sp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; }
 .sp-panel {
-  padding: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 16px;
-  background: rgba(6, 35, 29, 0.45);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  padding: 32px;
+  border-radius: 18px;
+  background: var(--glass);
+  /* keeps the words readable now that there is no card behind them */
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.548), 0 0 14px rgba(0, 0, 0, 0.51);
 }
-.sp-panel h2 { margin: 0 0 12px; font-size: 20px; line-height: 1.4; }
-.sp-panel p { margin: 0; font-size: 14px; line-height: 1.8; opacity: 0.85; }
+.sp-panel h2 { margin: 0 0 12px; font-size: 21px; font-weight: 600; line-height: 1.4; color: var(--text); }
+.sp-panel p { margin: 0; font-size: 15px; line-height: 1.8; color: var(--text); }
 
-.sp-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; }
+.sp-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; }
