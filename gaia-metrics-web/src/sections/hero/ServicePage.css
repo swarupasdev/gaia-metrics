@@ -10,7 +10,7 @@
 .sp-back { display: inline-block; margin-top: 32px; font-size: 14px; color: var(--title); }
 .sp-back:hover { text-decoration: underline; }
 
-.sp-header { min-height: 75vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7); }
+.sp-header { min-height: 75vh; min-height: 75svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7); }
 .sp-small { font-size: 12px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--title); }
 .sp-header h1 { margin: 24px 0; font-size: clamp(36px, 6vw, 76px); font-weight: 600; line-height: 1.1; color: var(--title); }
 .sp-header .sp-lead { max-width: 660px; font-size: 18px; line-height: 1.8; color: var(--intro); }
@@ -22,7 +22,7 @@
   border-radius: 18px;
   background: var(--glass);
   /* keeps the words readable now that there is no card behind them */
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.548), 0 0 14px rgba(0, 0, 0, 0.51);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 14px rgba(0, 0, 0, 0.85);
 }
 .sp-panel h2 { margin: 0 0 12px; font-size: 21px; font-weight: 600; line-height: 1.4; color: var(--text); }
 .sp-panel p { margin: 0; font-size: 15px; line-height: 1.8; color: var(--text); }

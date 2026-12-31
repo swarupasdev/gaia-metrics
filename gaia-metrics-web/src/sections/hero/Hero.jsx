@@ -5,9 +5,13 @@ import EarthScene from './EarthScene'
 import ServicesExperience from './ServicesExperience'
 import ServicePage from './ServicePage'
 import { services } from './servicesData'
+import './Responsive.css'
 import gaiaGlobe from '../../assets/brand/final-logo-gaiametrics.png'
 
 gsap.registerPlugin(ScrollTrigger)
+
+// stops phones re-measuring every time the address bar slides in or out
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 function HomePage() {
   const pageRef = useRef(null)
@@ -189,7 +193,8 @@ function HomePage() {
         scrollTrigger: {
           trigger: pageRef.current,
           start: 'top top',
-          end: '+=6000',
+          // shorter on phones and tablets so there is less swiping
+          end: () => (window.innerWidth < 900 ? '+=3500' : '+=6000'),
           scrub: 2.5,
           pin: true,
           anticipatePin: 1,
@@ -316,7 +321,7 @@ function HomePage() {
     <div className="bg-black">
     <div
       ref={pageRef}
-      className="relative h-screen w-full overflow-hidden bg-black text-white"
+      className="hero-page relative h-screen w-full overflow-hidden bg-black text-white"
     >
 
       {/* ============================================================
@@ -381,7 +386,7 @@ function HomePage() {
           <img
             src={gaiaGlobe}
             alt="GAIA METRICS"
-            className="h-44 w-auto object-contain md:h-63"
+            className="hero-logo h-44 w-auto object-contain md:h-63"
           />
         </div>
 
@@ -391,6 +396,7 @@ function HomePage() {
           ref={titleRef}
           style={{ lineHeight: 1, marginBottom: 0 }}
           className="
+            hero-title
             gaia-title
             mt-6
             min-h-[1em]
@@ -408,6 +414,7 @@ function HomePage() {
           ref={taglineRef}
           style={{ lineHeight: 1, marginTop: 12 }}
           className="
+            hero-tagline
             gaia-tagline
             min-h-[1em]
             px-4
@@ -427,6 +434,7 @@ function HomePage() {
       <div
         ref={threePanelsRef}
         className="
+          hero-strip
           pointer-events-none
           absolute
           inset-x-0
@@ -439,6 +447,7 @@ function HomePage() {
       >
         <div
           className="
+            hero-row
             flex
             w-full
             max-w-[15000px]
@@ -456,6 +465,7 @@ function HomePage() {
           <div
             ref={leftPanelRef}
             className="
+              hero-panel hero-left
               flex
               h-[250px]
               w-[35%]
@@ -481,7 +491,7 @@ function HomePage() {
                   GAIA METRICS
                 </p>
 
-                <p className="gaia-tagline mt-2 whitespace-nowrap text-[clamp(11px,1.1vw,18px)] leading-snug tracking-[0.06em] text-white/80">
+                <p className="hero-panel-tagline gaia-tagline mt-2 whitespace-nowrap text-[clamp(11px,1.1vw,18px)] leading-snug tracking-[0.06em] text-white/80">
                   Precision from Fisheye to Bird&apos;s eye view
                 </p>
               </div>
@@ -495,6 +505,7 @@ function HomePage() {
           <div
             ref={aboutPanelRef}
             className="
+              hero-panel hero-about
               flex
               h-[250px]
               w-[35%]
@@ -556,6 +567,7 @@ function HomePage() {
           <div
             ref={detailsPanelRef}
             className="
+              hero-panel hero-details
               flex
               h-[250px]
               w-[35%]
@@ -707,7 +719,7 @@ function HomePage() {
     </div>
 
       {/* pulled up so it rises to just under the three panels */}
-      <div className="relative z-10 -mt-[58vh]">
+      <div className="hero-pull relative z-10 -mt-[58vh]">
         <ServicesExperience />
       </div>
     </div>

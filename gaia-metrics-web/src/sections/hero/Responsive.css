@@ -1,0 +1,53 @@
+/* Laptop and desktop (1280px and wider) keep the original design. */
+
+/* small laptops and tablets held sideways: three panels, smaller text */
+@media (max-width: 1279px) {
+  .hero-panel-tagline { white-space: normal; }
+  .hero-row { gap: 2vw; }
+  .hero-about h2 { font-size: 26px; }
+  .hero-details h3 { font-size: 22px; }
+}
+
+/* phones, and tablets held upright: panels stack one above another */
+@media (max-width: 700px), (max-width: 1100px) and (orientation: portrait) {
+  .hero-page { height: 100vh; height: 100svh; }
+  .hero-logo { height: clamp(120px, 38vw, 220px); }
+  .hero-title { font-size: clamp(20px, 6.5vw, 36px); }
+  .hero-tagline { font-size: clamp(13px, 3.8vw, 22px); line-height: 1.5 !important; }
+
+  .hero-strip { top: 2svh; padding: 0 16px; }
+  .hero-row { flex-direction: column; align-items: center; gap: 1.5svh; }
+  .hero-panel { width: 100%; max-width: 560px; height: auto; padding: 2svh 20px; }
+  .hero-left img { height: 72px; }
+  .hero-about h2 { margin-top: 8px; font-size: 24px; }
+  .hero-about p:last-child { margin-top: 8px; line-height: 1.6; }
+  .hero-details h3 { margin-top: 8px; font-size: 20px; }
+  .hero-details h3 + div { margin-top: 8px; }
+  .hero-details h3 + div > div { padding: 5px 0; }
+
+  /* services start after the panels, not over them */
+  .hero-pull { margin-top: 0; }
+}
+
+/* very short upright phones */
+@media (max-height: 620px) and (orientation: portrait) {
+  .hero-left img { height: 52px; }
+  .hero-about p:last-child { display: none; }
+}
+
+/* phones held sideways */
+@media (max-height: 560px) and (orientation: landscape) {
+  .hero-logo { height: 35vh; }
+  .hero-title { margin-top: 12px; font-size: 22px; }
+  .hero-tagline { font-size: 14px; }
+
+  .hero-strip { top: 4vh; padding: 0 12px; }
+  .hero-row { flex-direction: row; align-items: stretch; gap: 8px; }
+  .hero-panel { width: 33%; height: auto; padding: 10px; }
+  .hero-left > div { flex-direction: column; text-align: center; }
+  .hero-left img { height: 56px; }
+  .hero-about h2 { font-size: 18px; }
+  .hero-details h3 { font-size: 16px; }
+  .hero-details h3 + div { display: none; }
+  .hero-pull { margin-top: 0; }
+}
