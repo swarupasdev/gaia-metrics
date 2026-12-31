@@ -7,21 +7,15 @@ function ResponsiveCamera() {
   const { camera, size } = useThree()
 
   useEffect(() => {
-    const isMobile = size.width < 768
+    const aspect = size.width / size.height
 
-    /*
-      DESKTOP / LAPTOP
-      Keep the original approved configuration exactly.
-    */
-    if (isMobile) {
-      /*
-        MOBILE
-        Move the camera much farther away so the
-        entire Earth is visible with black space
-        around its complete circumference.
-      */
-      camera.position.z = 10.5
+    if (aspect < 1) {
+      // upright phones and tablets: move back until the whole
+      // Earth (5 units wide, plus a margin) fits across the screen
+      const halfFov = (38 / 2) * (Math.PI / 180)
+      camera.position.z = 5.6 / (2 * Math.tan(halfFov) * aspect)
     } else {
+      // laptop and desktop: the original view
       camera.position.z = 6.2
     }
 
@@ -36,7 +30,7 @@ function ResponsiveCamera() {
 
 function EarthScene() {
   return (
-    <div className="h-screen w-screen bg-black">
+    <div className="h-full w-full bg-black">
       <Canvas
         camera={{
           position: [0, 0, 6.2],
