@@ -6,6 +6,7 @@ import ServicesExperience from './ServicesExperience'
 import ServicePage from './ServicePage'
 import { services } from './servicesData'
 import './Responsive.css'
+import useSmoothScroll from './useSmoothScroll'
 import gaiaGlobe from '../../assets/brand/final-logo-gaiametrics.png'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -15,6 +16,7 @@ ScrollTrigger.config({ ignoreMobileResize: true })
 
 function HomePage() {
   const pageRef = useRef(null)
+  useSmoothScroll()
   //const heroStageRef = useRef(null)
 
   const earthRef = useRef(null)
@@ -220,7 +222,7 @@ function HomePage() {
           start: 'top top',
           // shorter on phones and tablets so there is less swiping
           end: () => (window.innerWidth < 900 ? '+=3500' : '+=6000'),
-          scrub: 2.5,
+          scrub: 1,
           pin: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,

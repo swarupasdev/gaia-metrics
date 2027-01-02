@@ -1,5 +1,5 @@
 import { Canvas, useThree } from '@react-three/fiber'
-import { Suspense, useEffect } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { Stars } from '@react-three/drei'
 import EarthMesh from './Earth'
 
@@ -29,16 +29,30 @@ function ResponsiveCamera() {
 }
 
 function EarthScene() {
+  const wrapperRef = useRef(null)
+  const [onScreen, setOnScreen] = useState(true)
+
+  // stop drawing the globe once it is scrolled out of sight
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) =>
+      setOnScreen(entry.isIntersecting)
+    )
+    observer.observe(wrapperRef.current)
+
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <div className="h-full w-full bg-black">
+    <div ref={wrapperRef} className="h-full w-full bg-black">
       <Canvas
+        frameloop={onScreen ? 'always' : 'never'}
         camera={{
           position: [0, 0, 6.2],
           fov: 38,
           near: 0.1,
           far: 100,
         }}
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
         gl={{
           antialias: true,
           powerPreference: 'high-performance',

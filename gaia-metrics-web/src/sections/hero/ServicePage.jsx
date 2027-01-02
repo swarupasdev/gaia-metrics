@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import './ServicePage.css'
+import useSmoothScroll from './useSmoothScroll'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -9,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger)
 // intro: description   glass: card tint   text: words on the card
 // glass: use a code such as '#b5979840' to tint a card again
 const themes = {
-  'gis-mapping': { title: '#ffe1d0', intro: '#d8bdbe', glass: 'transparent', text: '#e3c3c4' },
+  'gis-mapping': { title: '#ffe1d0', intro: '#d8bdbe', glass: 'transparent', text: '#ffe94d' },
   'lidar-processing': { title: '#50c878', intro: '#81b191', glass: 'transparent', text: '#6db585' },
   'drone-image-processing': { title: '#ffffff', intro: '#cad1cd', glass: 'transparent', text: '#b7c9bd' },
   'survey-and-measurement': { title: '#74d1ca', intro: '#abe3df', glass: 'transparent', text: '#bdfef8' },
@@ -19,6 +20,7 @@ const themes = {
 
 function ServicePage({ service }) {
   const pageRef = useRef(null)
+  useSmoothScroll()
   const theme = themes[service.slug]
 
   useEffect(() => {

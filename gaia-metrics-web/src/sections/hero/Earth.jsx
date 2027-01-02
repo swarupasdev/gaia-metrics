@@ -64,7 +64,7 @@ function EarthMesh() {
 
       {/* DAY / SURFACE EARTH */}
       <mesh>
-        <sphereGeometry args={[2.5, 128, 128]} />
+        <sphereGeometry args={[2.5, 96, 96]} />
 
         <meshStandardMaterial
           map={earthTexture}
@@ -77,7 +77,7 @@ function EarthMesh() {
 
       {/* NIGHT LIGHTS */}
       <mesh scale={[1.002, 1.002, 1.002]}>
-        <sphereGeometry args={[2.5, 128, 128]} />
+        <sphereGeometry args={[2.5, 96, 96]} />
 
         <shaderMaterial
           ref={nightMaterialRef}
@@ -196,7 +196,7 @@ function EarthMesh() {
         ref={cloudRef}
         scale={[1.014, 1.014, 1.014]}
       >
-      <sphereGeometry args={[2.5, 128, 128]} />
+      <sphereGeometry args={[2.5, 96, 96]} />
 
       <shaderMaterial
        transparent
@@ -305,7 +305,7 @@ function EarthMesh() {
 
       {/* ATMOSPHERE */}
       <mesh scale={[1.018, 1.018, 1.018]}>
-        <sphereGeometry args={[2.5, 128, 128]} />
+        <sphereGeometry args={[2.5, 96, 96]} />
 
         <meshBasicMaterial
           color="#4da6ff"
