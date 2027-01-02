@@ -30,6 +30,10 @@ function HomePage() {
   const threePanelsRef = useRef(null)
   const leftPanelRef = useRef(null)
   const panelBrandRef = useRef(null)
+  const logoImgRef = useRef(null)
+  const panelLogoRef = useRef(null)
+  const panelTitleRef = useRef(null)
+  const panelTaglineRef = useRef(null)
   const aboutPanelRef = useRef(null)
   const detailsPanelRef = useRef(null)
 
@@ -155,6 +159,27 @@ function HomePage() {
         '+=0.55'
       )
 
+      // give the panel text the same letter spacing as the hero text,
+      // so the two line up exactly when they swap
+      const matchSpacing = () => {
+        ;[
+          [titleRef, panelTitleRef, true],
+          [taglineRef, panelTaglineRef, false],
+        ].forEach(([from, to, indent]) => {
+          const style = window.getComputedStyle(from.current)
+          const spacing =
+            (parseFloat(style.letterSpacing) || 0) / parseFloat(style.fontSize)
+
+          to.current.style.letterSpacing = `${spacing}em`
+          if (indent) to.current.style.paddingLeft = `${spacing}em`
+        })
+      }
+
+      matchSpacing()
+      ScrollTrigger.addEventListener('refreshInit', matchSpacing)
+      // measure again once the web fonts have arrived
+      document.fonts?.ready.then(() => ScrollTrigger.refresh())
+
       // ============================================================
       // INITIAL SCROLL STATE
       // ============================================================
@@ -226,49 +251,99 @@ function HomePage() {
 
       // ============================================================
       // PHASE 2
-      // HERO BRANDING TRAVELS TO THE LEFT PANEL AND
-      // HANDS OVER TO THE SIDE-BY-SIDE VERSION
+      // THE SAME LOGO, NAME AND TAGLINE TRAVEL INTO THE LEFT PANEL
       // ============================================================
 
-      // distance from the screen centre to the left panel centre
-      const toPanel = (axis) => {
-        const page = pageRef.current.getBoundingClientRect()
-        const panel = leftPanelRef.current.getBoundingClientRect()
+      // centre of an element inside the hero, ignoring any animation on it
+      const centre = (element) => {
+        let x = element.offsetWidth / 2
+        let y = element.offsetHeight / 2
 
-        return axis === 'x'
-          ? panel.left + panel.width / 2 - (page.left + page.width / 2)
-          : panel.top + panel.height / 2 - (page.top + page.height / 2)
+        while (element && element !== pageRef.current) {
+          x += element.offsetLeft
+          y += element.offsetTop
+          element = element.offsetParent
+        }
+
+        return { x, y }
       }
 
-      scrollTimeline.to(
-        brandingRef.current,
-        {
-          x: () => toPanel('x'),
-          y: () => toPanel('y'),
-          scale: 0.45,
-          duration: 1.8,
-          ease: 'sine.inOut',
-        },
+      const fontSize = (ref) =>
+        parseFloat(window.getComputedStyle(ref.current).fontSize)
+
+      const travel = (from, to, size, easeX, easeY, position) => {
+        const moving = { duration: 2.6 }
+
+        scrollTimeline.fromTo(
+          from.current,
+          { x: 0 },
+          {
+            ...moving,
+            x: () => centre(to.current).x - centre(from.current).x,
+            ease: easeX,
+            immediateRender: false,
+          },
+          position
+        )
+
+        scrollTimeline.fromTo(
+          from.current,
+          { y: 0 },
+          {
+            ...moving,
+            y: () => centre(to.current).y - centre(from.current).y,
+            ease: easeY,
+            immediateRender: false,
+          },
+          '<'
+        )
+
+        scrollTimeline.fromTo(
+          from.current,
+          { scale: 1 },
+          { ...moving, scale: size, ease: 'sine.inOut', immediateRender: false },
+          '<'
+        )
+      }
+
+      // the logo leaves first, then the words rise up beside it,
+      // so they do not cross over each other on the way
+      travel(
+        logoImgRef,
+        panelLogoRef,
+        () => panelLogoRef.current.offsetHeight / logoImgRef.current.offsetHeight,
+        'power2.out',
+        'power2.out',
         '-=0.15'
+      )
+
+      travel(
+        titleRef,
+        panelTitleRef,
+        () => fontSize(panelTitleRef) / fontSize(titleRef),
+        'sine.inOut',
+        'power2.in',
+        '<'
+      )
+
+      travel(
+        taglineRef,
+        panelTaglineRef,
+        () => fontSize(panelTaglineRef) / fontSize(taglineRef),
+        'sine.inOut',
+        'power2.in',
+        '<'
       )
 
       scrollTimeline.to(
         threePanelsRef.current,
-        { opacity: 1, duration: 0.8, ease: 'sine.out' },
-        '<0.6'
+        { opacity: 1, duration: 1.4, ease: 'sine.inOut' },
+        '<0.8'
       )
 
-      scrollTimeline.to(
-        brandingRef.current,
-        { autoAlpha: 0, duration: 0.5 },
-        '<0.7'
-      )
-
-      scrollTimeline.to(
-        panelBrandRef.current,
-        { autoAlpha: 1, duration: 0.5 },
-        '<'
-      )
+      // both versions now sit exactly on top of each other: swap them
+      scrollTimeline.to(panelBrandRef.current, { autoAlpha: 1, duration: 0.05 }, '>0.45')
+      scrollTimeline.to(brandingRef.current, { autoAlpha: 0, duration: 0.05 }, '>')
 
       // ============================================================
       // PHASE 3
@@ -312,6 +387,9 @@ function HomePage() {
       requestAnimationFrame(() => {
         ScrollTrigger.refresh()
       })
+
+      return () =>
+        ScrollTrigger.removeEventListener('refreshInit', matchSpacing)
     }, pageRef)
 
     return () => ctx.revert()
@@ -384,6 +462,7 @@ function HomePage() {
       >
         <div ref={logoRef}>
           <img
+            ref={logoImgRef}
             src={gaiaGlobe}
             alt="GAIA METRICS"
             className="hero-logo h-44 w-auto object-contain md:h-63"
@@ -481,17 +560,22 @@ function HomePage() {
               className="flex items-center gap-[1.2vw] text-left"
             >
               <img
+                ref={panelLogoRef}
                 src={gaiaGlobe}
                 alt=""
                 className="h-[clamp(56px,7vw,128px)] w-auto shrink-0 object-contain"
               />
 
-              <div className="translate-y-2">
-                <p className="gaia-title whitespace-nowrap text-[clamp(13px,1.5vw,26px)] tracking-[0.22em] text-white">
+              <div className="relative top-2">
+                <p
+                  ref={panelTitleRef}
+                  className="hero-panel-title gaia-title w-fit whitespace-nowrap text-[clamp(13px,1.5vw,26px)] tracking-[0.22em] text-white">
                   GAIA METRICS
                 </p>
 
-                <p className="hero-panel-tagline gaia-tagline mt-2 whitespace-nowrap text-[clamp(11px,1.1vw,18px)] leading-snug tracking-[0.06em] text-white/80">
+                <p
+                  ref={panelTaglineRef}
+                  className="hero-panel-tagline gaia-tagline w-fit mt-2 whitespace-nowrap text-[clamp(11px,1.1vw,18px)] leading-snug tracking-[0.06em] text-white/80">
                   Precision from Fisheye to Bird&apos;s eye view
                 </p>
               </div>
